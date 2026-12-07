@@ -95,55 +95,33 @@
     <main>
 
       <!-- 01 HERO -->
-      <section class="hero hero-fs" id="hero">
-        <div class="fs-orb" aria-hidden="true"><canvas id="fsOrb"></canvas></div>
-        <video class="fs-video" muted loop playsinline preload="none" data-src="assets/form-study-720.mp4" aria-hidden="true" disablepictureinpicture></video>
-        <div class="fs-tint" aria-hidden="true"></div>
-        <div class="fs-shade" aria-hidden="true"></div>
-
-        <div class="wrap hero-inner fs-inner">
-          <div class="fs-top">
-            <p class="fs-mark rv"><span aria-hidden="true">JP —</span> <span data-en="Portfolio">Portafolio</span> 2026</p>
-            <p class="fs-status rv"><span class="status-dot" aria-hidden="true"></span><span data-en="Open to junior roles &amp; freelance projects">Disponible para roles junior y proyectos freelance</span></p>
-          </div>
-
-          <div class="fs-mid">
-            <p class="hero-greeting rv" data-en="Hi, I'm">Hola, soy</p>
-            <h1 class="hero-name" aria-label="Juan Pablo Quintanilla">
-              <span class="ln" aria-hidden="true"><span>Juan Pablo</span></span>
-              <span class="ln" aria-hidden="true"><span class="fill-word">Quintanilla</span></span>
+      <section class="hero hero-rb" id="hero" aria-label="Inicio" data-aria-en="Home">
+        <div class="rb-track" id="rbTrack">
+          <div class="rb-stage" id="rbStage">
+            <h1 class="rb-h1" aria-label="Juan Pablo Quintanilla">
+              <div class="rb-hl" id="rbL1" aria-hidden="true"><span>Juan Pablo</span></div>
+              <div class="rb-hl" id="rbL2" aria-hidden="true"><span class="g">Quintanilla</span></div>
             </h1>
-            <h2 class="hero-role rv">
-              <span data-en="Frontend &amp; Software Developer">Desarrollador Frontend &amp; Software Developer</span>
-              <span class="hero-role-sub" data-en="Specialist in Modular Architecture &amp; AI">Especialista en Arquitectura Modular e IA</span>
-            </h2>
-            <p class="fs-body rv" data-en="Frontend developer in Bucaramanga. I build fast websites, with 3D when it adds something and AI when it solves something.">
-              Desarrollador frontend en Bucaramanga. Hago webs rápidas, con 3D cuando suma y con IA cuando resuelve algo.
-            </p>
-            <div class="fs-ctas rv">
-              <span class="fs-cta"><i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i><a href="#proyectos" class="fs-btn" data-cursor="link"><span data-en="View Projects">Ver Proyectos</span> <span aria-hidden="true">→</span></a></span>
-              <a href="#contacto" class="fs-link" data-cursor="link" data-en="Contact Me">Contáctame</a>
-              <a href="cv.pdf" class="fs-link" download data-cursor="link" data-en="Download CV">Descargar CV</a>
-              <a href="mundo-3d/" class="fs-link" data-cursor="link" data-en="Interactive 3D mode">Modo 3D interactivo</a>
-            </div>
-          </div>
+            <p class="rb-cap" id="rbCap" data-en="Frontend &amp; Software Developer">Desarrollador Frontend &amp; Software Developer</p>
+            <div class="rb-glow" id="rbGlow" aria-hidden="true"></div>
+            <div class="rb-cross" id="rbCross" aria-hidden="true"><i>+</i></div>
+            <div class="rb-rule" id="rbRule" aria-hidden="true"></div>
+            <canvas class="rb-gl" id="rbGl" aria-hidden="true"></canvas>
 
-          <figure class="fs-photo" aria-hidden="true">
-            <div class="fs-photo-inner" data-parallax="-0.04">
-              <img src="img/juan.webp" alt="" class="hero-photo" width="600" height="746" decoding="async" fetchpriority="high" />
-            </div>
-          </figure>
+            <p class="rb-status" id="rbStatus"><span class="status-dot" aria-hidden="true"></span><span data-en="Open to junior roles &amp; freelance projects">Disponible para roles junior y proyectos freelance</span></p>
 
-          <div class="fs-bottom rv">
-            <div class="fs-arrows" role="group" aria-label="Proyectos destacados" data-aria-en="Featured projects">
-              <span class="fs-ab-wrap"><i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i><button type="button" class="fs-ab" id="fsPrev" aria-label="Anterior" data-aria-en="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button></span>
-              <span class="fs-ab-wrap"><i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i><button type="button" class="fs-ab" id="fsNext" aria-label="Siguiente" data-aria-en="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></span>
+            <div class="rb-bot">
+              <p class="rb-about" data-en="Frontend developer in Bucaramanga. I build fast websites, with 3D when it adds something and AI when it solves something.">Desarrollador frontend en Bucaramanga. Hago webs rápidas, con 3D cuando suma y con IA cuando resuelve algo.</p>
+              <div class="rb-mid" id="rbMid"><span data-en="Web">Web</span><s>/</s><span>3D</span><s>/</s><span data-en="AI">IA</span><s>/</s><span data-en="Systems">Sistemas</span></div>
+              <nav class="rb-links" aria-label="Acciones" data-aria-en="Actions">
+                <a href="#proyectos" data-cursor="link"><span data-en="View projects">Ver proyectos</span> <span aria-hidden="true">↓</span></a>
+                <a href="cv.pdf" download data-cursor="link" data-en="Download CV">Descargar CV</a>
+                <a href="mundo-3d/" data-cursor="link" data-en="Interactive 3D mode">Modo 3D interactivo</a>
+              </nav>
             </div>
-            <div class="fs-right">
-              <a class="fs-feat" id="fsFeat" href="#proyectos" data-cursor="link" aria-live="polite"></a>
-              <div class="fs-counter" id="fsCounter" aria-hidden="true">01/05</div>
-              <div class="fs-thumbs" id="fsThumbs"></div>
-            </div>
+            <div class="rb-cue" id="rbCue" aria-hidden="true"><span data-en="Scroll">Scroll</span><i></i></div>
+            <div class="rb-gridcap" id="rbGridCap" aria-hidden="true"><span data-en="Selected work — tap a card">Trabajo seleccionado — toca una tarjeta</span></div>
+            <div class="rb-name" id="rbName" aria-hidden="true"></div>
           </div>
         </div>
 
@@ -157,7 +135,6 @@
             </ul>
           </div>
         </div>
-        <a href="#proyectos" class="scroll-cue" aria-label="Ir a proyectos" data-aria-en="Go to projects"><span class="scroll-cue-line" aria-hidden="true"></span><span data-en="Scroll">Scroll</span></a>
       </section>
 
       <!-- 02 PROYECTOS -->
@@ -471,10 +448,11 @@
     </footer>
 
     <script type="importmap">
-      { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.min.js",
         "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
     </script>
     <script type="module" src="car-teaser.js?v=1796612250"></script>
+    <script type="module" src="ribbon.js?v=1"></script>
     <script src="main.js?v=1796612250"></script>
   </body>
 </html>

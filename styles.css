@@ -809,3 +809,62 @@ html:not(.js) .fill-word { color: var(--accent); -webkit-text-stroke: 0; }
 @media (max-width: 860px) { .fs-orb { right: -26vw; top: 4%; width: 100vw; } }
 @media (max-width: 860px) { .fs-orb { right: auto; left: 50%; top: 20%; width: 125vw; transform: translateX(-50%); } }
 @media (max-width: 860px) { .fs-orb { top: 14%; } }
+
+/* ===== HERO · Video Ribbon (MotionSites) adaptado al portafolio ===== */
+.hero.hero-rb { display: block; min-height: 0; padding-top: 0; overflow: visible; isolation: auto; background: none; --hs: clamp(2.9rem, 13.4vw, 4.8rem); --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace; }
+@media (min-width: 761px) { .hero.hero-rb { --hs: clamp(3.4rem, 10.2vw, 10.4rem); } }
+.rb-track { position: relative; }
+.hero-rb.rb-on .rb-track { height: 760vh; }
+.rb-stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.hero-rb.rb-on .rb-stage { position: sticky; top: 0; }
+.rb-h1 { position: absolute; inset: 0; font-weight: inherit; }
+.rb-hl { position: absolute; left: 0; right: 0; z-index: 1; font-family: var(--font-display); font-weight: 700; font-size: var(--hs); line-height: 1; letter-spacing: -0.05em; white-space: nowrap; text-align: center; will-change: transform; color: var(--text); }
+#rbL1 { top: calc(50% - 0.98em); }
+#rbL2 { top: calc(50% + 0.03em); }
+.rb-hl span { display: inline-block; }
+#rbL1 span { margin-right: 12vw; }
+#rbL2 span { margin-left: 12vw; }
+.rb-hl .g { color: var(--accent); text-shadow: 0 0 40px rgba(34, 214, 163, 0.28); }
+@media (max-width: 760px) { #rbL1 span { margin-right: 6vw; } #rbL2 span { margin-left: 6vw; } }
+.rb-cap { position: absolute; z-index: 1; left: 50%; top: calc(50% + var(--hs) * 1.22); transform: translateX(-50%); width: 24em; max-width: 90vw; text-align: center; font-family: var(--mono); font-size: clamp(0.6rem, 0.55rem + 0.25vw, 0.78rem); letter-spacing: 0.2em; text-transform: uppercase; line-height: 1.5; color: var(--accent-light); }
+.rb-glow { position: absolute; left: 0; right: 0; top: 0; height: 46%; pointer-events: none; background: linear-gradient(rgba(34, 214, 163, 0.12), rgba(34, 214, 163, 0)); }
+.rb-rule { position: absolute; z-index: 1; left: 3.5vw; right: 3.5vw; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, rgba(125, 255, 206, 0.45), transparent); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+.rb-gl { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; display: none; pointer-events: none; }
+.hero-rb.rb-on .rb-gl { display: block; }
+.rb-status { position: absolute; z-index: 3; left: var(--gut); right: var(--gut); top: calc(var(--nav-h) + 1.1rem); display: flex; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.5; color: rgba(226, 244, 237, 0.78); }
+.rb-bot { position: absolute; z-index: 3; left: var(--gut); right: var(--gut); bottom: clamp(1rem, 3vh, 1.8rem); display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 1.5rem; }
+.rb-about { max-width: 22rem; font-size: 0.84rem; line-height: 1.55; color: var(--text-2); }
+.rb-mid { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); white-space: nowrap; }
+.rb-mid s { text-decoration: none; color: var(--text-muted); margin: 0 0.9em; }
+.rb-links { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 0.55rem; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.rb-links a { color: rgba(226, 244, 237, 0.85); border-bottom: 1px solid rgba(226, 244, 237, 0.3); padding-bottom: 0.2rem; transition: color 0.3s, border-color 0.3s; }
+.rb-links a:first-child { color: var(--accent-light); border-color: var(--accent); }
+.rb-links a:hover { color: var(--accent); border-color: var(--accent); }
+.rb-cue { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); bottom: calc(clamp(1rem, 3vh, 1.8rem) + 5.4rem); display: none; flex-direction: column; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text-muted); pointer-events: none; }
+.hero-rb.rb-on .rb-cue { display: flex; }
+.rb-cue i { width: 1px; height: 2.2rem; background: linear-gradient(var(--accent), transparent); transform-origin: top; animation: rbCue 1.8s var(--ease-io) infinite; }
+@keyframes rbCue { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.rb-gridcap { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); bottom: clamp(1rem, 3vh, 1.8rem); opacity: 0; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-light); white-space: nowrap; pointer-events: none; }
+.rb-name { position: absolute; z-index: 4; left: 0; top: 0; padding: 0.4rem 0.8rem; background: var(--accent); color: var(--on-accent); border-radius: 99px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.03em; pointer-events: none; opacity: 0; transition: opacity 0.16s; white-space: nowrap; }
+.hero-rb.rb-on .rb-stage.hover { cursor: pointer; }
+
+/* entrada */
+.js .rb-hl span { animation: rbIn 1.2s var(--ease) both; }
+.js #rbL2 span { animation-delay: 0.12s; }
+.js .rb-cap, .js .rb-status, .js .rb-bot { animation: rbFade 1s var(--ease) 0.5s both; }
+.js .rb-cap { animation-name: rbFadeC; }
+@keyframes rbIn { from { opacity: 0; transform: translateY(0.35em); } }
+@keyframes rbFade { from { opacity: 0; transform: translateY(14px); } }
+@keyframes rbFadeC { from { opacity: 0; transform: translate(-50%, 14px); } }
+
+@media (max-width: 760px) {
+  .rb-bot { grid-template-columns: 1fr auto; align-items: end; }
+  .rb-mid { display: none; }
+  .rb-about { max-width: 15.5rem; font-size: 0.78rem; }
+  .rb-links a:last-child { display: none; }
+  .rb-status { font-size: 0.62rem; }
+  .rb-gridcap { font-size: 0.6rem; letter-spacing: 0.1em; bottom: calc(clamp(1rem, 3vh, 1.8rem) + 4.4rem); }
+}
+@media (prefers-reduced-motion: reduce) { .js .rb-hl span, .js .rb-cap, .js .rb-status, .js .rb-bot, .rb-cue i { animation: none; } }
+@media (max-width: 760px) { .hero-rb.rb-on .rb-track { height: 620vh; } }
+.rb-about, .rb-links, .rb-status, .rb-cap { text-shadow: 0 1px 14px rgba(6, 9, 7, 0.9); }
