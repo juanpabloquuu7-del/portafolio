@@ -47,271 +47,428 @@
     }
     </script>
 
-    <script>document.documentElement.classList.add('js');</script>
+        <script>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=1796612250" />
   </head>
   <body>
 
     <a class="skip-link" href="#proyectos" data-en="Skip to projects">Saltar a los proyectos</a>
 
-    <canvas id="bg3d" aria-hidden="true"></canvas>
+    <!-- Filtro duotono jade para las fotos -->
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="duotone-jade" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" />
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.01 0.07 0.34 0.86" />
+          <feFuncG type="table" tableValues="0.05 0.40 0.80 1" />
+          <feFuncB type="table" tableValues="0.04 0.30 0.62 0.90" />
+        </feComponentTransfer>
+      </filter>
+    </svg>
 
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+    <div class="proj-preview" id="projPreview" aria-hidden="true"></div>
 
     <!-- NAV -->
     <nav class="navbar" id="navbar" aria-label="Principal" data-aria-en="Main">
       <div class="nav-container">
         <a href="#hero" class="nav-logo" aria-label="Inicio" data-aria-en="Home">JP<span class="accent">.</span></a>
         <ul class="nav-links" id="navLinks">
-          <li><a href="#proyectos" data-en="Projects">Proyectos</a></li>
-          <li><a href="#servicios" data-en="Services">Servicios</a></li>
-          <li><a href="#stack" data-en="Stack">Stack</a></li>
-          <li><a href="#sobre-mi" data-en="About">Sobre mí</a></li>
-          <li><a href="#contacto" class="btn-nav" data-en="Contact">Contacto</a></li>
+          <li><a href="#proyectos"><span class="nav-n" aria-hidden="true">02</span><span data-en="Projects">Proyectos</span></a></li>
+          <li><a href="#servicios"><span class="nav-n" aria-hidden="true">03</span><span data-en="Services">Servicios</span></a></li>
+          <li><a href="#stack"><span class="nav-n" aria-hidden="true">04</span><span data-en="Stack">Stack</span></a></li>
+          <li><a href="#sobre-mi"><span class="nav-n" aria-hidden="true">05</span><span data-en="About">Sobre mí</span></a></li>
+          <li><a href="#contacto" class="btn-nav"><span class="nav-n" aria-hidden="true">06</span><span data-en="Contact">Contacto</span></a></li>
           <li><button type="button" class="lang-toggle" id="langToggle" aria-label="Cambiar idioma a inglés" data-aria-en="Switch language to Spanish">EN</button></li>
         </ul>
         <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" data-aria-en="Open menu" aria-expanded="false" aria-controls="navLinks">
-          <span></span><span></span><span></span>
+          <span></span><span></span>
         </button>
       </div>
     </nav>
 
     <main>
 
-      <!-- HERO -->
+      <!-- 01 HERO -->
       <section class="hero" id="hero">
-        <div class="hero-content">
-          <p class="hero-status fade-in"><span class="status-dot" aria-hidden="true"></span><span data-en="Open to junior roles &amp; freelance projects">Disponible para roles junior y proyectos freelance</span></p>
-          <p class="hero-greeting fade-in" data-en="Hi, I'm">Hola, soy</p>
-          <h1 class="hero-name fade-in">Juan Pablo<br /><span class="accent">Quintanilla</span></h1>
-          <h2 class="hero-role fade-in">
-            <span data-en="Frontend & Software Developer">Desarrollador Frontend & Software Developer</span>
-            <br />
-            <span class="hero-role-sub" data-en="Specialist in Modular Architecture & AI">Especialista en Arquitectura Modular e IA</span>
-          </h2>
-          <p class="hero-tagline fade-in" data-en="Frontend developer in Bucaramanga. I build fast websites, with 3D when it adds something and AI when it solves something.">
-            Desarrollador frontend en Bucaramanga. Hago webs rápidas, con 3D cuando suma y con IA cuando resuelve algo.
-          </p>
-          <div class="hero-ctas fade-in">
-            <a href="#proyectos" class="btn btn-primary"><span data-en="View Projects">Ver Proyectos</span><span class="btn-arrow" aria-hidden="true">→</span></a>
-            <a href="#contacto" class="btn btn-secondary" data-en="Contact Me">Contáctame</a>
-            <a href="cv.pdf" class="btn btn-ghost" download data-en="Download CV">Descargar CV</a>
-            <a href="mundo-3d/" class="btn btn-ghost" data-en="Interactive 3D mode">Modo 3D interactivo</a>
+        <div class="wrap hero-inner">
+          <div class="hero-meta">
+            <p class="hero-status rv"><span class="status-dot" aria-hidden="true"></span><span data-en="Open to junior roles &amp; freelance projects">Disponible para roles junior y proyectos freelance</span></p>
+            <p class="eyebrow rv hero-index"><span aria-hidden="true">01 —</span> <span data-en="Portfolio">Portafolio</span> 2026</p>
           </div>
-        </div>
-        <div class="hero-decoration" aria-hidden="true">
-          <div class="hero-photo-wrap">
-            <img src="img/juan.webp" alt="" class="hero-photo" width="600" height="746" decoding="async" fetchpriority="high" />
-            <div class="code-block">
-              <span class="code-line"><span class="kw">const</span> dev <span class="op">=</span> {</span>
-              <span class="code-line indent"><span class="prop">name</span>: <span class="str">"Juan Pablo"</span>,</span>
-              <span class="code-line indent"><span class="prop">focus</span>: <span class="str" data-en='"Frontend & AI"'>"Frontend & IA"</span>,</span>
-              <span class="code-line indent"><span class="prop">available</span>: <span class="bool">true</span>,</span>
-              <span class="code-line indent"><span class="prop">passion</span>: <span class="str">"Clean Code"</span></span>
-              <span class="code-line">}</span>
+
+          <p class="hero-greeting rv" data-en="Hi, I'm">Hola, soy</p>
+
+          <div class="hero-stage">
+            <h1 class="hero-name" aria-label="Juan Pablo Quintanilla">
+              <span class="ln" aria-hidden="true"><span>Juan Pablo</span></span>
+              <span class="ln" aria-hidden="true"><span class="fill-word">Quintanilla</span></span>
+            </h1>
+            <figure class="hero-frame" aria-hidden="true">
+              <div class="hero-frame-inner" data-parallax="-0.05">
+                <img src="img/juan.webp" alt="" class="hero-photo" width="600" height="746" decoding="async" fetchpriority="high" />
+              </div>
+            </figure>
+            <a href="#contacto" class="badge" aria-label="Contacto" data-aria-en="Contact" data-cursor="link">
+              <svg viewBox="0 0 200 200" class="badge-ring" aria-hidden="true" focusable="false">
+                <defs><path id="badgePath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+                <text><textPath href="#badgePath" textLength="486" lengthAdjust="spacing">Disponible · Open to work · Disponible · Open to work · </textPath></text>
+              </svg>
+              <span class="badge-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="hero-lower">
+            <div class="hero-copy">
+              <h2 class="hero-role rv">
+                <span data-en="Frontend & Software Developer">Desarrollador Frontend & Software Developer</span>
+                <span class="hero-role-sub" data-en="Specialist in Modular Architecture & AI">Especialista en Arquitectura Modular e IA</span>
+              </h2>
+              <p class="hero-tagline rv" data-en="Frontend developer in Bucaramanga. I build fast websites, with 3D when it adds something and AI when it solves something.">
+                Desarrollador frontend en Bucaramanga. Hago webs rápidas, con 3D cuando suma y con IA cuando resuelve algo.
+              </p>
+              <div class="hero-ctas rv">
+                <a href="#proyectos" class="btn btn-primary" data-cursor="link"><span data-en="View Projects">Ver Proyectos</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+                <a href="#contacto" class="btn btn-secondary" data-cursor="link" data-en="Contact Me">Contáctame</a>
+                <a href="cv.pdf" class="btn btn-ghost" download data-cursor="link" data-en="Download CV">Descargar CV</a>
+                <a href="mundo-3d/" class="btn btn-ghost" data-cursor="link" data-en="Interactive 3D mode">Modo 3D interactivo</a>
+              </div>
             </div>
           </div>
         </div>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <ul class="marquee-set">
+              <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>three.js</li><li>Web Components</li><li>Python</li><li>Java</li><li>MySQL</li><li>Google Gemini</li><li>Streamlit</li><li>Git &amp; GitHub</li>
+            </ul>
+            <ul class="marquee-set">
+              <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>three.js</li><li>Web Components</li><li>Python</li><li>Java</li><li>MySQL</li><li>Google Gemini</li><li>Streamlit</li><li>Git &amp; GitHub</li>
+            </ul>
+          </div>
+        </div>
+        <a href="#proyectos" class="scroll-cue" aria-label="Ir a proyectos" data-aria-en="Go to projects"><span class="scroll-cue-line" aria-hidden="true"></span><span data-en="Scroll">Scroll</span></a>
       </section>
 
-      <!-- PROYECTOS: mundo 3D interactivo -->
-      <section class="section world-teaser" id="proyectos" tabindex="-1" aria-labelledby="mundo-titulo">
-        <div class="container world-teaser-grid">
-          <div class="world-teaser-text">
-            <h2 class="section-title" id="mundo-titulo"><span data-en="My projects">Mis proyectos</span> <span class="accent" data-en="in 3D">en 3D</span></h2>
-            <p class="section-sub" data-en="Drive a Toyota AE86 through Bucaramanga and visit each project, my about section and contact.">Maneja un Toyota AE86 por Bucaramanga y visita cada proyecto, mi sección Sobre mí y el contacto.</p>
-            <ul class="world-teaser-list" aria-label="Proyectos">
-              <li id="proyecto-hotel"><span class="wt-name">Hotel Chicamocha</span> <span class="wt-links"><a href="https://juanpabloquuu7-del.github.io/hotel-web/" target="_blank" rel="noopener" data-en="Live site">Sitio en vivo</a> <a href="https://github.com/juanpabloquuu7-del/hotel-web" target="_blank" rel="noopener">GitHub</a></span></li>
-              <li id="proyecto-ia"><span class="wt-name">Campus Guardian Access AI</span> <span class="wt-links"><a href="https://github.com/alejandro-xoxo/HachatonCampuslans2026.git" target="_blank" rel="noopener">GitHub</a></span></li>
-              <li id="proyecto-erp"><span class="wt-name">ERP Colegio Little Horizons</span> <span class="wt-links"><a href="https://github.com/juanpabloquuu7-del/little-horizons-erp-v2" target="_blank" rel="noopener">GitHub</a></span></li>
-              <li id="proyecto-ecommerce"><span class="wt-name">E-commerce SPA de Moda</span> <span class="wt-links"><a href="https://juanpabloquuu7-del.github.io/Proyecto_E-commerce_quintanillajuan/#/" target="_blank" rel="noopener" data-en="Live site">Sitio en vivo</a> <a href="https://github.com/juanpabloquuu7-del/Proyecto_E-commerce_quintanillajuan.git" target="_blank" rel="noopener">GitHub</a></span></li>
-              <li id="proyecto-comunitaria"><span class="wt-name">Sistema de Gestión Comunitaria</span> <span class="wt-links"><a href="https://github.com/juanpabloquuu7-del/python.git" target="_blank" rel="noopener">GitHub</a></span></li>
-            </ul>
-            <a href="mundo-3d/" class="btn btn-primary"><span data-en="Enter the 3D world">Entrar al mundo 3D</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+      <!-- 02 PROYECTOS -->
+      <section class="section projects" id="proyectos" tabindex="-1" aria-labelledby="proyectos-titulo">
+        <div class="wrap">
+          <header class="sec-head rv"><span class="sec-num">02</span><span class="sec-label" data-en="Projects">Proyectos</span><span class="sec-rule" aria-hidden="true"></span></header>
+          <h2 class="mega mk" id="proyectos-titulo"><span class="ln"><span data-en="My projects">Mis proyectos</span></span></h2>
+
+          <ul class="proj-list" aria-label="Proyectos" data-aria-en="Projects">
+            <li class="proj-row" id="proyecto-hotel">
+              <span class="proj-num" aria-hidden="true">01</span>
+              <h3 class="proj-name">Hotel Chicamocha</h3>
+              <span class="proj-tech">JavaScript · three.js</span>
+              <span class="proj-type" data-en="Website · 3D tour">Sitio web · recorrido 3D</span>
+              <span class="proj-links"><a href="https://juanpabloquuu7-del.github.io/hotel-web/" target="_blank" rel="noopener" data-en="Live site">Sitio en vivo</a><a href="https://github.com/juanpabloquuu7-del/hotel-web" target="_blank" rel="noopener">GitHub</a></span>
+              <div class="proj-thumb" aria-hidden="true"><img src="img/hotel-chicamocha.webp" alt="" width="1280" height="620" loading="lazy" decoding="async" /></div>
+            </li>
+            <li class="proj-row" id="proyecto-ia">
+              <span class="proj-num" aria-hidden="true">02</span>
+              <h3 class="proj-name">Campus Guardian Access AI</h3>
+              <span class="proj-tech">Python · Google Gemini · Streamlit</span>
+              <span class="proj-type" data-en="AI · hackathon">IA · hackathon</span>
+              <span class="proj-links"><a href="https://github.com/alejandro-xoxo/HachatonCampuslans2026.git" target="_blank" rel="noopener">GitHub</a></span>
+              <div class="proj-thumb tile tile--a" aria-hidden="true"><span class="tile-n">02</span><span class="tile-icons"><img src="img/tech/python.svg" alt="" width="64" height="64" loading="lazy" /><img src="img/tech/gemini.svg" alt="" width="64" height="64" loading="lazy" /><img src="img/tech/streamlit.svg" alt="" width="64" height="64" loading="lazy" /></span></div>
+            </li>
+            <li class="proj-row" id="proyecto-erp">
+              <span class="proj-num" aria-hidden="true">03</span>
+              <h3 class="proj-name">ERP Colegio Little Horizons</h3>
+              <span class="proj-tech">Java 17 · MySQL</span>
+              <span class="proj-type" data-en="Management system">Sistema de gestión</span>
+              <span class="proj-links"><a href="https://github.com/juanpabloquuu7-del/little-horizons-erp-v2" target="_blank" rel="noopener">GitHub</a></span>
+              <div class="proj-thumb tile tile--b" aria-hidden="true"><span class="tile-n">03</span><span class="tile-icons"><img src="img/tech/java.svg" alt="" width="64" height="64" loading="lazy" /><img src="img/tech/mysql.svg" alt="" width="64" height="64" loading="lazy" /></span></div>
+            </li>
+            <li class="proj-row" id="proyecto-ecommerce">
+              <span class="proj-num" aria-hidden="true">04</span>
+              <h3 class="proj-name">E-commerce SPA de Moda</h3>
+              <span class="proj-tech">HTML5 · CSS3 · JavaScript · Web Components</span>
+              <span class="proj-type" data-en="SPA online store">Tienda SPA</span>
+              <span class="proj-links"><a href="https://juanpabloquuu7-del.github.io/Proyecto_E-commerce_quintanillajuan/#/" target="_blank" rel="noopener" data-en="Live site">Sitio en vivo</a><a href="https://github.com/juanpabloquuu7-del/Proyecto_E-commerce_quintanillajuan.git" target="_blank" rel="noopener">GitHub</a></span>
+              <div class="proj-thumb" aria-hidden="true"><img src="img/ecommerce-spa.webp" alt="" width="1280" height="620" loading="lazy" decoding="async" /></div>
+            </li>
+            <li class="proj-row" id="proyecto-comunitaria">
+              <span class="proj-num" aria-hidden="true">05</span>
+              <h3 class="proj-name">Sistema de Gestión Comunitaria</h3>
+              <span class="proj-tech">Python</span>
+              <span class="proj-type" data-en="Management system">Sistema de gestión</span>
+              <span class="proj-links"><a href="https://github.com/juanpabloquuu7-del/python.git" target="_blank" rel="noopener">GitHub</a></span>
+              <div class="proj-thumb tile tile--c" aria-hidden="true"><span class="tile-n">05</span><span class="tile-icons"><img src="img/tech/python.svg" alt="" width="64" height="64" loading="lazy" /></span></div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Banda horizontal fijada -->
+        <div class="hband" id="hband" aria-label="Proyectos destacados" data-aria-en="Featured projects" role="region">
+          <div class="hband-sticky">
+            <div class="wrap hband-head">
+              <p class="eyebrow"><span data-en="Selected work">Trabajo seleccionado</span></p>
+              <span class="hband-bar" aria-hidden="true"><span class="hband-bar-fill" id="hbandFill"></span></span>
+              <p class="eyebrow hband-count" aria-hidden="true"><span id="hbandNow">01</span> / 05</p>
+            </div>
+            <div class="hband-track" id="hbandTrack">
+              <article class="pcard">
+                <div class="pcard-media"><img src="img/hotel-chicamocha.webp" alt="" width="1280" height="620" loading="lazy" decoding="async" data-pimg /></div>
+                <div class="pcard-body">
+                  <span class="pcard-num" aria-hidden="true">01</span>
+                  <h3 class="pcard-name">Hotel Chicamocha</h3>
+                  <p class="pcard-tech">JavaScript · three.js</p>
+                  <p class="pcard-links"><a href="https://juanpabloquuu7-del.github.io/hotel-web/" target="_blank" rel="noopener" data-en="Live site">Sitio en vivo</a><a href="https://github.com/juanpabloquuu7-del/hotel-web" target="_blank" rel="noopener">GitHub</a></p>
+                </div>
+              </article>
+              <article class="pcard">
+                <div class="pcard-media tile tile--a" aria-hidden="true"><span class="tile-n" data-pimg>02</span><span class="tile-icons"><img src="img/tech/python.svg" alt="" width="64" height="64" loading="lazy" /><img src="img/tech/gemini.svg" alt="" width="64" height="64" loading="lazy" /><img src="img/tech/streamlit.svg" alt="" width="64" height="64" loading="lazy" /></span></div>
+                <div class="pcard-body">
+                  <span class="pcard-num" aria-hidden="true">02</span>
+                  <h3 class="pcard-name">Campus Guardian Access AI</h3>
+                  <p class="pcard-tech">Python · Google Gemini · Streamlit</p>
+                  <p class="pcard-links"><a href="https://github.com/alejandro-xoxo/HachatonCampuslans2026.git" target="_blank" rel="noopener">GitHub</a></p>
+                </div>
+              </article>
+              <article class="pcard">
+                <div class="pcard-media tile tile--b" aria-hidden="true"><span class="tile-n" data-pimg>03</span><span class="tile-icons"><img src="img/tech/java.svg" alt="" width="64" height="64" loading="lazy" /><img src="img/tech/mysql.svg" alt="" width="64" height="64" loading="lazy" /></span></div>
+                <div class="pcard-body">
+                  <span class="pcard-num" aria-hidden="true">03</span>
+                  <h3 class="pcard-name">ERP Colegio Little Horizons</h3>
+                  <p class="pcard-tech">Java 17 · MySQL</p>
+                  <p class="pcard-links"><a href="https://github.com/juanpabloquuu7-del/little-horizons-erp-v2" target="_blank" rel="noopener">GitHub</a></p>
+                </div>
+              </article>
+              <article class="pcard">
+                <div class="pcard-media"><img src="img/ecommerce-spa.webp" alt="" width="1280" height="620" loading="lazy" decoding="async" data-pimg /></div>
+                <div class="pcard-body">
+                  <span class="pcard-num" aria-hidden="true">04</span>
+                  <h3 class="pcard-name">E-commerce SPA de Moda</h3>
+                  <p class="pcard-tech">HTML5 · CSS3 · JavaScript · Web Components</p>
+                  <p class="pcard-links"><a href="https://juanpabloquuu7-del.github.io/Proyecto_E-commerce_quintanillajuan/#/" target="_blank" rel="noopener" data-en="Live site">Sitio en vivo</a><a href="https://github.com/juanpabloquuu7-del/Proyecto_E-commerce_quintanillajuan.git" target="_blank" rel="noopener">GitHub</a></p>
+                </div>
+              </article>
+              <article class="pcard">
+                <div class="pcard-media tile tile--c" aria-hidden="true"><span class="tile-n" data-pimg>05</span><span class="tile-icons"><img src="img/tech/python.svg" alt="" width="64" height="64" loading="lazy" /></span></div>
+                <div class="pcard-body">
+                  <span class="pcard-num" aria-hidden="true">05</span>
+                  <h3 class="pcard-name">Sistema de Gestión Comunitaria</h3>
+                  <p class="pcard-tech">Python</p>
+                  <p class="pcard-links"><a href="https://github.com/juanpabloquuu7-del/python.git" target="_blank" rel="noopener">GitHub</a></p>
+                </div>
+              </article>
+            </div>
           </div>
-          <div class="world-teaser-view glass-panel" id="car-view" role="img" aria-label="Modelo 3D del carro del mundo interactivo, girando. Arrástralo para rotarlo." data-aria-en="3D model of the interactive world's car, rotating. Drag to rotate it.">
+        </div>
+
+        <!-- Visor 3D -->
+        <div class="wrap world">
+          <h3 class="mega mega--md mk" id="mundo-titulo"><span class="ln"><span data-en="Drive my">Maneja mis</span></span><span class="ln"><span class="accent" data-en="projects">proyectos</span></span></h3>
+          <div class="world-meta rv">
+            <p class="lede-sm" data-en="Drive a Toyota AE86 through Bucaramanga and visit each project, my about section and contact.">Maneja un Toyota AE86 por Bucaramanga y visita cada proyecto, mi sección Sobre mí y el contacto.</p>
+            <a href="mundo-3d/" class="btn btn-primary" data-cursor="link"><span data-en="Enter the 3D world">Entrar al mundo 3D</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="world-view" id="car-view" role="img" aria-label="Modelo 3D del carro del mundo interactivo, girando. Arrástralo para rotarlo." data-aria-en="3D model of the interactive world's car, rotating. Drag to rotate it.">
             <canvas id="car-canvas"></canvas>
+            <span class="world-hint" aria-hidden="true" data-en="Drag to rotate">Arrastra para rotar</span>
           </div>
         </div>
       </section>
 
-      <section class="section section-alt" id="servicios">
-        <div class="container">
-          <h2 class="section-title"><span data-en="Services &amp;">Servicios y</span> <span class="accent" data-en="how I work">cómo trabajo</span></h2>
-          <p class="section-sub" data-en="For businesses and people who need a website or a custom tool. Each service points to a project on this page where you can see that kind of work.">Para negocios y personas que necesitan una web o una herramienta a medida. Cada servicio apunta a un proyecto de esta página donde puedes ver ese tipo de trabajo.</p>
+      <!-- 03 SERVICIOS (banda clara) -->
+      <section class="section section-light" id="servicios" aria-labelledby="servicios-titulo">
+        <div class="wrap">
+          <header class="sec-head rv"><span class="sec-num">03</span><span class="sec-label" data-en="Services">Servicios</span><span class="sec-rule" aria-hidden="true"></span></header>
+          <h2 class="mega mk" id="servicios-titulo"><span class="ln"><span data-en="Services &amp;">Servicios y</span></span><span class="ln"><span class="accent" data-en="how I work">cómo trabajo</span></span></h2>
+          <p class="lede-sm rv" data-en="For businesses and people who need a website or a custom tool. Each service points to a project on this page where you can see that kind of work.">Para negocios y personas que necesitan una web o una herramienta a medida. Cada servicio apunta a un proyecto de esta página donde puedes ver ese tipo de trabajo.</p>
 
-          <div class="services-grid">
-            <article class="service-card">
-              <h3 class="service-title" data-en="Landing pages &amp; websites with WhatsApp booking">Landing pages y webs con reserva por WhatsApp</h3>
-              <p class="service-text" data-en="Mobile-first sites with a booking or order button that opens a WhatsApp chat directly, without middlemen.">Sitios pensados primero para el celular, con un botón de reserva o pedido que abre el chat de WhatsApp directamente, sin intermediarios.</p>
-              <a class="service-proof" href="#proyecto-hotel"><span data-en="See: Hotel Chicamocha (prototype)">Ver: Hotel Chicamocha (prototipo)</span><span aria-hidden="true"> ↑</span></a>
-            </article>
-            <article class="service-card">
-              <h3 class="service-title" data-en="SPA online stores">Tiendas SPA</h3>
-              <p class="service-text" data-en="Catalog, cart and page-to-page navigation without reloads, built with standard JavaScript and no heavy frameworks.">Catálogo, carrito y navegación entre páginas sin recargas, hechos con JavaScript estándar y sin frameworks pesados.</p>
-              <a class="service-proof" href="#proyecto-ecommerce"><span data-en="See: Fashion E-commerce SPA">Ver: E-commerce SPA de Moda</span><span aria-hidden="true"> ↑</span></a>
-            </article>
-            <article class="service-card">
-              <h3 class="service-title" data-en="Automation with Python &amp; AI">Automatización con Python e IA</h3>
-              <p class="service-text" data-en="Scripts and modules that connect AI (Gemini) to a task, with caching to avoid repeated calls and a backup plan when the API fails.">Scripts y módulos que conectan IA (Gemini) a una tarea, con caché para no repetir llamadas y un plan de respaldo cuando la API falla.</p>
-              <a class="service-proof" href="#proyecto-ia"><span data-en="See: Campus Guardian Access AI">Ver: Campus Guardian Access AI</span><span aria-hidden="true"> ↑</span></a>
-            </article>
-            <article class="service-card">
-              <h3 class="service-title" data-en="Management systems">Sistemas de gestión</h3>
-              <p class="service-text" data-en="Users by role, inventory, loans, billing and reports — in a MySQL database or in simple files when that's all you need.">Usuarios por rol, inventario, préstamos, facturación y reportes — en una base de datos MySQL o en archivos simples cuando no hace falta más.</p>
-              <a class="service-proof" href="#proyecto-erp"><span data-en="See: School ERP · Community Management">Ver: ERP Colegio · Gestión Comunitaria</span><span aria-hidden="true"> ↑</span></a>
-            </article>
-          </div>
+          <ol class="svc-list">
+            <li class="svc is-open">
+              <span class="svc-num" aria-hidden="true">01</span>
+              <h3 class="svc-title" data-en="Landing pages &amp; websites with WhatsApp booking">Landing pages y webs con reserva por WhatsApp</h3>
+              <div class="svc-more"><div class="svc-more-in">
+                <p class="svc-text" data-en="Mobile-first sites with a booking or order button that opens a WhatsApp chat directly, without middlemen.">Sitios pensados primero para el celular, con un botón de reserva o pedido que abre el chat de WhatsApp directamente, sin intermediarios.</p>
+                <a class="service-proof" href="#proyecto-hotel"><span data-en="See: Hotel Chicamocha (prototype)">Ver: Hotel Chicamocha (prototipo)</span><span aria-hidden="true"> ↑</span></a>
+              </div></div>
+            </li>
+            <li class="svc">
+              <span class="svc-num" aria-hidden="true">02</span>
+              <h3 class="svc-title" data-en="SPA online stores">Tiendas SPA</h3>
+              <div class="svc-more"><div class="svc-more-in">
+                <p class="svc-text" data-en="Catalog, cart and page-to-page navigation without reloads, built with standard JavaScript and no heavy frameworks.">Catálogo, carrito y navegación entre páginas sin recargas, hechos con JavaScript estándar y sin frameworks pesados.</p>
+                <a class="service-proof" href="#proyecto-ecommerce"><span data-en="See: Fashion E-commerce SPA">Ver: E-commerce SPA de Moda</span><span aria-hidden="true"> ↑</span></a>
+              </div></div>
+            </li>
+            <li class="svc">
+              <span class="svc-num" aria-hidden="true">03</span>
+              <h3 class="svc-title" data-en="Automation with Python &amp; AI">Automatización con Python e IA</h3>
+              <div class="svc-more"><div class="svc-more-in">
+                <p class="svc-text" data-en="Scripts and modules that connect AI (Gemini) to a task, with caching to avoid repeated calls and a backup plan when the API fails.">Scripts y módulos que conectan IA (Gemini) a una tarea, con caché para no repetir llamadas y un plan de respaldo cuando la API falla.</p>
+                <a class="service-proof" href="#proyecto-ia"><span data-en="See: Campus Guardian Access AI">Ver: Campus Guardian Access AI</span><span aria-hidden="true"> ↑</span></a>
+              </div></div>
+            </li>
+            <li class="svc">
+              <span class="svc-num" aria-hidden="true">04</span>
+              <h3 class="svc-title" data-en="Management systems">Sistemas de gestión</h3>
+              <div class="svc-more"><div class="svc-more-in">
+                <p class="svc-text" data-en="Users by role, inventory, loans, billing and reports — in a MySQL database or in simple files when that's all you need.">Usuarios por rol, inventario, préstamos, facturación y reportes — en una base de datos MySQL o en archivos simples cuando no hace falta más.</p>
+                <a class="service-proof" href="#proyecto-erp"><span data-en="See: School ERP · Community Management">Ver: ERP Colegio · Gestión Comunitaria</span><span aria-hidden="true"> ↑</span></a>
+              </div></div>
+            </li>
+          </ol>
 
-          <h3 class="process-title" data-en="How we would work together">Cómo trabajaríamos</h3>
+          <h3 class="process-title rv" data-en="How we would work together">Cómo trabajaríamos</h3>
           <ol class="process">
-            <li class="process-step">
-              <span class="process-num" aria-hidden="true">01</span>
+            <li class="process-step rv">
+              <span class="process-num" aria-hidden="true" data-parallax="0.04">01</span>
               <h4 data-en="We talk and agree on the scope">Conversamos y definimos el alcance</h4>
               <p data-en="You tell me what you need. Before starting, I send you in writing what it includes, what it doesn't, and an estimated timeline.">Me cuentas qué necesitas. Antes de empezar te envío por escrito qué incluye, qué no incluye y un plazo estimado.</p>
             </li>
-            <li class="process-step">
-              <span class="process-num" aria-hidden="true">02</span>
+            <li class="process-step rv">
+              <span class="process-num" aria-hidden="true" data-parallax="0.07">02</span>
               <h4 data-en="I build with visible progress">Construyo con avances visibles</h4>
               <p data-en="I work in a GitHub repository and share a test link so you can review progress and ask for changes along the way.">Trabajo en un repositorio de GitHub y te comparto un enlace de prueba para que revises el avance y pidas cambios sobre la marcha.</p>
             </li>
-            <li class="process-step">
-              <span class="process-num" aria-hidden="true">03</span>
+            <li class="process-step rv">
+              <span class="process-num" aria-hidden="true" data-parallax="0.1">03</span>
               <h4 data-en="Launch and handover">Publicación y entrega</h4>
               <p data-en="I publish it and hand over the code with short instructions, so the project is yours and doesn't depend on me.">Lo publico y te entrego el código con instrucciones breves, para que el proyecto sea tuyo y no dependa de mí.</p>
             </li>
           </ol>
 
-          <div class="services-cta">
+          <div class="services-cta rv">
             <p class="services-cta-text"><strong data-en="Have a project like these in mind?">¿Tienes en mente un proyecto así?</strong> <span data-en="Write to me by email or LinkedIn with a short description and I'll reply with a scope proposal.">Escríbeme por correo o LinkedIn con una descripción breve y te respondo con una propuesta de alcance.</span></p>
             <div class="services-cta-actions">
-              <a href="mailto:juanpabloquuu7@gmail.com?subject=Proyecto%20freelance" class="btn btn-primary"><span data-en="Email me">Escribir por correo</span><span class="btn-arrow" aria-hidden="true">→</span></a>
-              <a href="https://www.linkedin.com/in/juan-quintanilla-6058a23a4/" target="_blank" rel="noopener" class="btn btn-secondary" data-en="Message on LinkedIn">Mensaje por LinkedIn</a>
+              <a href="mailto:juanpabloquuu7@gmail.com?subject=Proyecto%20freelance" class="btn btn-dark" data-cursor="link"><span data-en="Email me">Escribir por correo</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+              <a href="https://www.linkedin.com/in/juan-quintanilla-6058a23a4/" target="_blank" rel="noopener" class="btn btn-outline-dark" data-cursor="link" data-en="Message on LinkedIn">Mensaje por LinkedIn</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- STACK -->
-      <section class="section" id="stack">
-        <div class="container">
-          <h2 class="section-title"><span data-en="Tech">Stack</span> <span class="accent" data-en="Stack">Tecnológico</span></h2>
-          <p class="section-sub" data-en="Tools I use to build real solutions — each one backed by a project.">Herramientas con las que construyo soluciones reales — cada una respaldada por un proyecto.</p>
+      <!-- 04 STACK -->
+      <section class="section" id="stack" aria-labelledby="stack-titulo">
+        <div class="wrap">
+          <header class="sec-head rv"><span class="sec-num">04</span><span class="sec-label" data-en="Stack">Stack</span><span class="sec-rule" aria-hidden="true"></span></header>
+          <h2 class="mega mk" id="stack-titulo"><span class="ln"><span><span data-en="Tech">Stack</span> <span class="accent" data-en="Stack">Tecnológico</span></span></span></h2>
+          <p class="lede-sm rv" data-en="Tools I use to build real solutions — each one backed by a project.">Herramientas con las que construyo soluciones reales — cada una respaldada por un proyecto.</p>
 
           <div class="stack-grid">
-            <div class="stack-category">
-              <h3 class="stack-cat-title">Frontend</h3>
-              <div class="stack-items">
-                <div class="stack-item"><span data-en="Semantic HTML5">HTML5 Semántico</span><span class="stack-used">E-commerce SPA</span></div>
-                <div class="stack-item"><span data-en="Advanced CSS3">CSS3 Avanzado</span><span class="stack-used">E-commerce SPA</span></div>
-                <div class="stack-item"><span>JavaScript ES6+</span><span class="stack-used">Hotel · E-commerce SPA</span></div>
-                <div class="stack-item"><span>three.js</span><span class="stack-used" data-en="Hotel 3D tour">Hotel · recorrido 3D</span></div>
-                <div class="stack-item"><span>Web Components</span><span class="stack-used">E-commerce SPA</span></div>
-              </div>
+            <div class="stack-category rv">
+              <h3 class="stack-cat-title"><span class="cat-n" aria-hidden="true">(01)</span>Frontend</h3>
+              <ul class="tk-list">
+                <li class="tk"><span class="tk-name"><img src="img/tech/html5.svg" alt="" width="64" height="64" loading="lazy" /><span data-en="Semantic HTML5">HTML5 Semántico</span></span><span class="stack-used">E-commerce SPA</span></li>
+                <li class="tk"><span class="tk-name"><img src="img/tech/css3.svg" alt="" width="64" height="64" loading="lazy" /><span data-en="Advanced CSS3">CSS3 Avanzado</span></span><span class="stack-used">E-commerce SPA</span></li>
+                <li class="tk"><span class="tk-name"><img src="img/tech/javascript.svg" alt="" width="64" height="64" loading="lazy" /><span>JavaScript ES6+</span></span><span class="stack-used">Hotel · E-commerce SPA</span></li>
+                <li class="tk"><span class="tk-name"><img src="img/tech/threejs.svg" alt="" width="64" height="64" loading="lazy" /><span>three.js</span></span><span class="stack-used" data-en="Hotel 3D tour">Hotel · recorrido 3D</span></li>
+                <li class="tk"><span class="tk-name"><img src="img/tech/webcomponents.svg" alt="" width="64" height="64" loading="lazy" /><span>Web Components</span></span><span class="stack-used">E-commerce SPA</span></li>
+              </ul>
             </div>
-
-            <div class="stack-category">
-              <h3 class="stack-cat-title" data-en="Backend & Data">Backend & Datos</h3>
-              <div class="stack-items">
-                <div class="stack-item"><span>Python</span><span class="stack-used" data-en="Campus Guardian AI · Community Management">Campus Guardian AI · Gestión Comunitaria</span></div>
-                <div class="stack-item"><span>Java 17</span><span class="stack-used" data-en="School ERP">ERP Colegio</span></div>
-                <div class="stack-item"><span>MySQL</span><span class="stack-used" data-en="School ERP">ERP Colegio</span></div>
-              </div>
+            <div class="stack-category rv">
+              <h3 class="stack-cat-title"><span class="cat-n" aria-hidden="true">(02)</span><span data-en="Backend & Data">Backend & Datos</span></h3>
+              <ul class="tk-list">
+                <li class="tk"><span class="tk-name"><img src="img/tech/python.svg" alt="" width="64" height="64" loading="lazy" /><span>Python</span></span><span class="stack-used" data-en="Campus Guardian AI · Community Management">Campus Guardian AI · Gestión Comunitaria</span></li>
+                <li class="tk"><span class="tk-name"><img src="img/tech/java.svg" alt="" width="64" height="64" loading="lazy" /><span>Java 17</span></span><span class="stack-used" data-en="School ERP">ERP Colegio</span></li>
+                <li class="tk"><span class="tk-name"><img src="img/tech/mysql.svg" alt="" width="64" height="64" loading="lazy" /><span>MySQL</span></span><span class="stack-used" data-en="School ERP">ERP Colegio</span></li>
+              </ul>
             </div>
-
-            <div class="stack-category">
-              <h3 class="stack-cat-title" data-en="AI & Computer Vision">IA & Visión por Computadora</h3>
-              <div class="stack-items">
-                <div class="stack-item"><span>Google Generative AI</span><span class="stack-used" data-en="Campus Guardian Access AI (hackathon)">Campus Guardian Access AI (hackathon)</span></div>
-                <div class="stack-item"><span>FiftyOne</span><span class="stack-used" data-en="Computer vision coursework">Prácticas de visión por computadora</span></div>
-                <div class="stack-item"><span>Streamlit</span><span class="stack-used" data-en="Campus Guardian Access AI (hackathon)">Campus Guardian Access AI (hackathon)</span></div>
-              </div>
+            <div class="stack-category rv">
+              <h3 class="stack-cat-title"><span class="cat-n" aria-hidden="true">(03)</span><span data-en="AI & Computer Vision">IA & Visión por Computadora</span></h3>
+              <ul class="tk-list">
+                <li class="tk"><span class="tk-name"><img src="img/tech/gemini.svg" alt="" width="64" height="64" loading="lazy" /><span>Google Generative AI</span></span><span class="stack-used" data-en="Campus Guardian Access AI (hackathon)">Campus Guardian Access AI (hackathon)</span></li>
+                <li class="tk"><span class="tk-name"><span>FiftyOne</span></span><span class="stack-used" data-en="Computer vision coursework">Prácticas de visión por computadora</span></li>
+                <li class="tk"><span class="tk-name"><img src="img/tech/streamlit.svg" alt="" width="64" height="64" loading="lazy" /><span>Streamlit</span></span><span class="stack-used" data-en="Campus Guardian Access AI (hackathon)">Campus Guardian Access AI (hackathon)</span></li>
+              </ul>
             </div>
-
-            <div class="stack-category stack-category--wide">
-              <h3 class="stack-cat-title" data-en="Tools">Herramientas</h3>
-              <div class="stack-items">
-                <div class="stack-item"><span>Git & GitHub</span><span class="stack-used" data-en="All 5 projects">Los 5 proyectos</span></div>
-              </div>
+            <div class="stack-category rv">
+              <h3 class="stack-cat-title"><span class="cat-n" aria-hidden="true">(04)</span><span data-en="Tools">Herramientas</span></h3>
+              <ul class="tk-list">
+                <li class="tk"><span class="tk-name"><span>Git &amp; GitHub</span></span><span class="stack-used" data-en="All 5 projects">Los 5 proyectos</span></li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SOBRE MÍ -->
-      <section class="section section-alt" id="sobre-mi">
-        <div class="container">
-          <h2 class="section-title"><span data-en="About">Sobre</span> <span class="accent" data-en="Me">Mí</span></h2>
+      <!-- 05 SOBRE MÍ -->
+      <section class="section about" id="sobre-mi" aria-labelledby="sobre-titulo">
+        <div class="wrap">
+          <header class="sec-head rv"><span class="sec-num">05</span><span class="sec-label" data-en="About">Sobre mí</span><span class="sec-rule" aria-hidden="true"></span></header>
+          <h2 class="mega mk" id="sobre-titulo"><span class="ln"><span><span data-en="About">Sobre</span> <span class="accent" data-en="Me">Mí</span></span></span></h2>
 
-          <div class="about-grid">
-            <div class="about-text">
-              <p data-en="I'm Juan Pablo Quintanilla, an 18-year-old junior software developer based in Bucaramanga, Colombia. I focus on frontend, modular architectures and AI integration, and I also work with Java and MySQL. I trained hands-on — building real projects, joining hackathons and solving concrete problems with code.">Soy Juan Pablo Quintanilla, desarrollador de software junior de 18 años con base en Bucaramanga, Colombia. Me enfoco en frontend, arquitecturas modulares e integración de IA, y también trabajo con Java y MySQL. Me formé de forma práctica — construyendo proyectos reales, participando en hackathons y resolviendo problemas concretos con código.</p>
-              <p data-en="I'm participative and steady: I drive tasks forward while keeping the team integrated, and when something isn't working I'd rather explore an alternative than force the same path. I relate to people warmly, look for agreement across different perspectives, and organize myself around demanding goals.">Soy participativo y constante: impulso las tareas manteniendo al equipo integrado mientras el trabajo avanza, y cuando algo no funciona prefiero explorar alternativas antes que forzar el mismo camino. Me relaciono con calidez, busco acuerdos con perspectivas distintas y me organizo alrededor de metas exigentes.</p>
-              <p data-en="I believe good code doesn't need to explain itself — it speaks for itself. I care about writing solutions that are clean, maintainable and transparent, the same way I prefer to communicate progress and decisions directly, without beating around the bush.">Creo que el buen código no necesita explicarse solo: habla por sí mismo. Me importa escribir soluciones limpias, mantenibles y transparentes — de la misma forma en que prefiero comunicar avances y decisiones de forma directa, sin dar rodeos.</p>
-              <p data-en="What I'm most passionate about is the intersection between interface and logic — when a well-thought-out UI connects to a solid system behind it and the result is an experience that just works. I'm currently looking for opportunities where I can keep growing and contribute from day one.">Lo que más me apasiona es esa intersección entre interfaz y lógica — cuando una UI bien pensada se conecta con un sistema robusto por detrás y el resultado es una experiencia que simplemente funciona. Actualmente estoy buscando oportunidades donde pueda seguir creciendo y aportar desde el primer día.</p>
-            </div>
-
-            <div class="about-values">
-              <div class="value-card">
-                <h3 data-en="Clean Code">Código Limpio</h3>
-                <p data-en="Code that can't be read can't be maintained. I prioritize readability over brevity.">El código que no se puede leer, no se puede mantener. Priorizo legibilidad sobre brevedad.</p>
+          <div class="about-top">
+            <figure class="about-photo" aria-hidden="true">
+              <div class="about-photo-inner clip-reveal">
+                <img src="img/juan.webp" alt="" width="600" height="746" loading="lazy" decoding="async" data-parallax="-0.04" />
               </div>
-              <div class="value-card">
-                <h3 data-en="Warm Collaboration">Colaboración Cálida</h3>
-                <p data-en="I coordinate efforts and recognize the team's contributions rather than impose my own pace.">Coordino esfuerzos y reconozco los aportes del equipo antes que imponer mi propio ritmo.</p>
-              </div>
-              <div class="value-card">
-                <h3 data-en="Exploratory Mindset">Mente Exploradora</h3>
-                <p data-en="Facing an obstacle, I'd rather try a different tactic than keep insisting on what isn't working.">Ante un obstáculo, prefiero probar una táctica distinta a insistir con lo que ya no funciona.</p>
-              </div>
-            </div>
+              <figcaption class="about-cap">Bucaramanga, Colombia</figcaption>
+            </figure>
+            <p class="about-lede rv" data-en="I'm Juan Pablo Quintanilla, an 18-year-old junior software developer based in Bucaramanga, Colombia. I focus on frontend, modular architectures and AI integration, and I also work with Java and MySQL. I trained hands-on — building real projects, joining hackathons and solving concrete problems with code.">Soy Juan Pablo Quintanilla, desarrollador de software junior de 18 años con base en Bucaramanga, Colombia. Me enfoco en frontend, arquitecturas modulares e integración de IA, y también trabajo con Java y MySQL. Me formé de forma práctica — construyendo proyectos reales, participando en hackathons y resolviendo problemas concretos con código.</p>
           </div>
+
+          <blockquote class="pullquote mk">
+            <span class="ln"><span><span class="pq-mark" aria-hidden="true">“</span><span data-en="I believe good code doesn't need to explain itself — it speaks for itself.">Creo que el buen código no necesita explicarse solo: habla por sí mismo.</span></span></span>
+          </blockquote>
+
+          <div class="about-cols">
+            <p class="dropcap rv" data-en="I'm participative and steady: I drive tasks forward while keeping the team integrated, and when something isn't working I'd rather explore an alternative than force the same path. I relate to people warmly, look for agreement across different perspectives, and organize myself around demanding goals.">Soy participativo y constante: impulso las tareas manteniendo al equipo integrado mientras el trabajo avanza, y cuando algo no funciona prefiero explorar alternativas antes que forzar el mismo camino. Me relaciono con calidez, busco acuerdos con perspectivas distintas y me organizo alrededor de metas exigentes.</p>
+            <p class="rv" data-en="I care about writing solutions that are clean, maintainable and transparent, the same way I prefer to communicate progress and decisions directly, without beating around the bush.">Me importa escribir soluciones limpias, mantenibles y transparentes — de la misma forma en que prefiero comunicar avances y decisiones de forma directa, sin dar rodeos.</p>
+            <p class="rv" data-en="What I'm most passionate about is the intersection between interface and logic — when a well-thought-out UI connects to a solid system behind it and the result is an experience that just works. I'm currently looking for opportunities where I can keep growing and contribute from day one.">Lo que más me apasiona es esa intersección entre interfaz y lógica — cuando una UI bien pensada se conecta con un sistema robusto por detrás y el resultado es una experiencia que simplemente funciona. Actualmente estoy buscando oportunidades donde pueda seguir creciendo y aportar desde el primer día.</p>
+          </div>
+
+          <ol class="principles">
+            <li class="principle rv">
+              <span class="principle-n" aria-hidden="true">01</span>
+              <h3 data-en="Clean Code">Código Limpio</h3>
+              <p data-en="Code that can't be read can't be maintained. I prioritize readability over brevity.">El código que no se puede leer, no se puede mantener. Priorizo legibilidad sobre brevedad.</p>
+            </li>
+            <li class="principle rv">
+              <span class="principle-n" aria-hidden="true">02</span>
+              <h3 data-en="Warm Collaboration">Colaboración Cálida</h3>
+              <p data-en="I coordinate efforts and recognize the team's contributions rather than impose my own pace.">Coordino esfuerzos y reconozco los aportes del equipo antes que imponer mi propio ritmo.</p>
+            </li>
+            <li class="principle rv">
+              <span class="principle-n" aria-hidden="true">03</span>
+              <h3 data-en="Exploratory Mindset">Mente Exploradora</h3>
+              <p data-en="Facing an obstacle, I'd rather try a different tactic than keep insisting on what isn't working.">Ante un obstáculo, prefiero probar una táctica distinta a insistir con lo que ya no funciona.</p>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <!-- CONTACTO -->
-      <section class="section" id="contacto">
-        <div class="container">
-          <h2 class="section-title"><span class="accent" data-en="Contact">Contacto</span></h2>
-          <p class="section-sub" data-en="Got a project in mind or an opportunity? Let's talk.">¿Tienes un proyecto en mente o una oportunidad? Hablemos.</p>
+      <!-- 06 CONTACTO -->
+      <section class="section contact" id="contacto" aria-labelledby="contacto-titulo">
+        <div class="wrap">
+          <header class="sec-head rv"><span class="sec-num">06</span><span class="sec-label" data-en="Contact">Contacto</span><span class="sec-rule" aria-hidden="true"></span></header>
+          <h2 class="cta-mega mk" id="contacto-titulo"><span class="ln"><span data-en="Let's build">Construyamos</span></span><span class="ln"><span data-en="something">algo</span></span><span class="ln"><span class="accent" data-en="together">juntos</span></span></h2>
+          <p class="lede-sm rv" data-en="Got a project in mind or an opportunity? Let's talk.">¿Tienes un proyecto en mente o una oportunidad? Hablemos.</p>
 
-          <div class="contact-grid">
-            <a href="tel:+573216871995" class="contact-card">
-              <span class="contact-label" data-en="Phone">Teléfono</span>
-              <span class="contact-value">+57 321 687 1995</span>
-            </a>
-            <a href="mailto:juanpabloquuu7@gmail.com" class="contact-card">
-              <span class="contact-label">Email</span>
-              <span class="contact-value">juanpabloquuu7@gmail.com</span>
-            </a>
-            <a href="https://www.linkedin.com/in/juan-quintanilla-6058a23a4/" target="_blank" rel="noopener" class="contact-card">
-              <span class="contact-label">LinkedIn</span>
-              <span class="contact-value">juan-quintanilla</span>
-            </a>
-            <a href="https://github.com/juanpabloquuu7-del" target="_blank" rel="noopener" class="contact-card">
-              <span class="contact-label">GitHub</span>
-              <span class="contact-value">juanpabloquuu7-del</span>
-            </a>
-          </div>
+          <a href="mailto:juanpabloquuu7@gmail.com" class="mail-mega rv" data-cursor="link"><span class="mail-text">juanpabloquuu7@gmail.com</span><span class="mail-arrow" aria-hidden="true">↗</span></a>
+
+          <ul class="contact-row rv">
+            <li><a href="tel:+573216871995" class="contact-item"><span class="contact-label" data-en="Phone">Teléfono</span><span class="contact-value">+57 321 687 1995</span></a></li>
+            <li><a href="mailto:juanpabloquuu7@gmail.com" class="contact-item"><span class="contact-label">Email</span><span class="contact-value">juanpabloquuu7@gmail.com</span></a></li>
+            <li><a href="https://www.linkedin.com/in/juan-quintanilla-6058a23a4/" target="_blank" rel="noopener" class="contact-item"><span class="contact-label">LinkedIn</span><span class="contact-value">juan-quintanilla</span></a></li>
+            <li><a href="https://github.com/juanpabloquuu7-del" target="_blank" rel="noopener" class="contact-item"><span class="contact-label">GitHub</span><span class="contact-value">juanpabloquuu7-del</span></a></li>
+          </ul>
         </div>
       </section>
 
     </main>
 
     <footer class="footer">
-      <p><span data-en="Designed & built by">Diseñado & construido por</span> <span class="accent">Juan Pablo Quintanilla</span> · 2026</p>
+      <div class="wrap footer-inner">
+        <p><span data-en="Designed & built by">Diseñado & construido por</span> <span class="accent">Juan Pablo Quintanilla</span> · 2026</p>
+        <p class="clock"><span class="clock-label" data-en="Local time">Hora local</span> <span>Bucaramanga</span> <time id="clock" class="clock-time" datetime="">--:--:--</time></p>
+      </div>
     </footer>
 
     <script type="importmap">
       { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
         "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
     </script>
-    <script type="module" src="three-scene.js"></script>
-    <script type="module" src="car-teaser.js"></script>
-    <script src="main.js"></script>
+    <script type="module" src="car-teaser.js?v=1796612250"></script>
+    <script src="main.js?v=1796612250"></script>
   </body>
 </html>

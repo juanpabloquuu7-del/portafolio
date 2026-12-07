@@ -2,14 +2,14 @@ import * as THREE from 'three';
 import { buildAE86, tryLoadAE86Model, toonify, makeToonGradient, makeStudioEnv, animateAE86, mergeMeshes } from './ae86.js';
 
 // Adelanto del mundo 3D en la portada: el AE86 parqueado en una avenida del mundo abierto, con el
-// atardecer de Bucaramanga al fondo, un rayo de luz por cada proyecto y un poste que señala hacia ellos.
+// noche verde de Bucaramanga al fondo, un rayo de luz por cada proyecto y un poste que señala hacia ellos.
 // La cámara da la vuelta al carro (se puede arrastrar). Se carga al acercarse a la sección y se pausa fuera de pantalla.
 // Equipos normales: carro de Blender con reflejos. Celulares y equipos modestos: carro procedural en estilo caricatura.
 const view = document.getElementById('car-view');
 const canvas = document.getElementById('car-canvas');
 const GUIDES = [   // mismos nombres, colores y orden que en el mundo
-  ['Hotel Chicamocha', 0x22d6a3], ['Campus Guardian Access AI', 0xb3a8ff], ['ERP Little Horizons', 0xffd95c], ['E-commerce LUMIÈRE', 0x8fd8d0],
-  ['Gestión Comunitaria', 0xffa385], ['Sobre mí', 0x7dffce], ['Contacto', 0x22d6a3],
+  ['Hotel Chicamocha', 0x22d6a3], ['Campus Guardian Access AI', 0x7dffce], ['ERP Little Horizons', 0xe9f5ef], ['E-commerce LUMIÈRE', 0x4ad9b0],
+  ['Gestión Comunitaria', 0x9be7c4], ['Sobre mí', 0x7dffce], ['Contacto', 0x22d6a3],
 ];
 if (view && canvas) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -26,22 +26,22 @@ if (view && canvas) {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
-    const HORIZON = 0xf6b27a;
+    const HORIZON = 0x0a2c24;
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(HORIZON, 60, 430);
+    scene.fog = new THREE.Fog(HORIZON, 50, 330);
     const camera = new THREE.PerspectiveCamera(36, 1.6, 0.1, 600);
-    scene.add(new THREE.HemisphereLight(0xffe6c4, 0x8e7cc0, lowEnd ? 1.3 : 0.9));
-    const key = new THREE.DirectionalLight(0xfff1d6, lowEnd ? 2.4 : 2.0); key.position.set(-6, 7, 5); scene.add(key);
+    scene.add(new THREE.HemisphereLight(0xb8fff0, 0x0b1913, lowEnd ? 1.5 : 1.1));
+    const key = new THREE.DirectionalLight(0xe6fff6, lowEnd ? 2.6 : 2.2); key.position.set(-6, 7, 5); scene.add(key);
 
     // el paisaje no usa luces: colores planos (por vértice o por instancia), sin pasar por el mapeo de tonos
     const flatMat = (p = {}) => new THREE.MeshBasicMaterial({ toneMapped: false, ...p });
     const rand = (() => { let t = 11; return () => ((t = (t * 16807) % 2147483647) - 1) / 2147483646; })();
     const col = new THREE.Color();
 
-    // ----- Cielo de atardecer (mismo degradado del mundo) -----
+    // ----- Cielo nocturno con horizonte jade -----
     {
       const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
-      [[0, '#2d2a86'], [0.3, '#6a3fa6'], [0.44, '#e4608e'], [0.5, '#ff9a5a'], [0.535, '#ffd37a'], [0.56, '#f6b27a'], [1, '#f6b27a']].forEach(([s, k]) => gr.addColorStop(s, k));
+      [[0, '#020403'], [0.3, '#050c09'], [0.44, '#08201a'], [0.49, '#0b3a2f'], [0.515, '#1a9a77'], [0.527, '#5ff0c0'], [0.538, '#0f4a3b'], [0.57, '#0a2c24'], [1, '#0a2c24']].forEach(([s, k]) => gr.addColorStop(s, k));
       g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
       const sky = new THREE.Mesh(new THREE.SphereGeometry(480, 24, 16), flatMat({ map: t, side: THREE.BackSide, fog: false, depthWrite: false }));
@@ -49,16 +49,16 @@ if (view && canvas) {
     }
 
     // ----- Suelo: pasto hasta la bruma, avenida con sus líneas (una malla) -----
-    const ground = new THREE.Mesh(new THREE.CircleGeometry(520, 40), flatMat({ color: 0x58bb5c })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.03; scene.add(ground);
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(520, 40), flatMat({ color: 0x06120e })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.03; scene.add(ground);
     {
       const P = [], C = [], I = [];
       const quad = (x0, z0, x1, z1, y, hex) => { const n = P.length / 3; col.setHex(hex); P.push(x0, y, z0, x0, y, z1, x1, y, z1, x1, y, z0); for (let i = 0; i < 4; i++) C.push(col.r, col.g, col.b); I.push(n, n + 1, n + 2, n, n + 2, n + 3); };
-      quad(-3.5, -260, 3.5, 260, 0, 0x4d5666);                                         // avenida
-      quad(3.5, -4.5, 7.2, 5.5, 0, 0x4d5666);                                          // bahía donde está parqueado el carro
-      [-3.15, 3.15].forEach((x) => { quad(x - 0.07, -260, x + 0.07, x > 0 ? -4.5 : 260, 0.012, 0xd9d9d2); if (x > 0) quad(x - 0.07, 5.5, x + 0.07, 260, 0.012, 0xd9d9d2); });
-      for (let z = -258; z < 258; z += 6) quad(-0.1, z, 0.1, z + 2.4, 0.012, 0xe9b93a);  // línea central
-      [-4.5, 5.5].forEach((z) => quad(3.5, z - 0.07, 7.2, z + 0.07, 0.012, 0xd9d9d2));
-      quad(7.13, -4.5, 7.27, 5.5, 0.012, 0xd9d9d2);
+      quad(-3.5, -260, 3.5, 260, 0, 0x16221e);                                         // avenida
+      quad(3.5, -4.5, 7.2, 5.5, 0, 0x16221e);                                          // bahía donde está parqueado el carro
+      [-3.15, 3.15].forEach((x) => { quad(x - 0.07, -260, x + 0.07, x > 0 ? -4.5 : 260, 0.012, 0x35544a); if (x > 0) quad(x - 0.07, 5.5, x + 0.07, 260, 0.012, 0x35544a); });
+      for (let z = -258; z < 258; z += 6) quad(-0.1, z, 0.1, z + 2.4, 0.012, 0x22d6a3);  // línea central
+      [-4.5, 5.5].forEach((z) => quad(3.5, z - 0.07, 7.2, z + 0.07, 0.012, 0x35544a));
+      quad(7.13, -4.5, 7.27, 5.5, 0.012, 0x35544a);
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I);
       scene.add(new THREE.Mesh(g, flatMat({ vertexColors: true })));
     }
@@ -68,24 +68,24 @@ if (view && canvas) {
       const far = new THREE.Group(), white = flatMat({ vertexColors: true });
       for (let i = 0; i < 26; i++) {
         const hill = i % 2 === 0, a = (i / 26) * Math.PI * 2 + rand() * 0.2, r = hill ? 190 + rand() * 40 : 300 + rand() * 60, rad = hill ? 40 + rand() * 40 : 70 + rand() * 60, h = hill ? 16 + rand() * 26 : 60 + rand() * 80;
-        const m = new THREE.Mesh(hill ? new THREE.SphereGeometry(1, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2) : new THREE.ConeGeometry(1, 1, 7), new THREE.MeshBasicMaterial({ color: hill ? (i % 4 ? 0x4fb86a : 0x66c777) : (i % 4 === 1 ? 0x6a5cb8 : 0x7f70cc) }));
+        const m = new THREE.Mesh(hill ? new THREE.SphereGeometry(1, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2) : new THREE.ConeGeometry(1, 1, 7), new THREE.MeshBasicMaterial({ color: hill ? (i % 4 ? 0x092a21 : 0x0c3429) : (i % 4 === 1 ? 0x0b3429 : 0x0f4033) }));
         m.scale.set(rad, h, rad); m.position.set(Math.cos(a) * r, hill ? -1 : h / 2 - 2, Math.sin(a) * r); far.add(m);
       }
       mergeMeshes(THREE, far, (o) => ({ key: 'far', material: white, color: o.material.color }), far); scene.add(far);
       const o = new THREE.Object3D();
-      const NB = lowEnd ? 26 : 46, city = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), flatMat(), NB), tones = [0xff9aa2, 0xffd166, 0x9be7c4, 0x8ec5ff, 0xc9a7ff, 0xffb88c, 0xf4f1de];
+      const NB = lowEnd ? 26 : 46, city = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), flatMat(), NB), tones = [0x16352c, 0x1b4237, 0x112a22, 0x21493d, 0x0f2a24, 0x2a5a4b, 0x183a31];
       for (let i = 0; i < NB; i++) {
         const a = rand() * Math.PI * 2, r = 105 + rand() * 60, h = 10 + rand() * 34;
         o.position.set(Math.cos(a) * r, h / 2, Math.sin(a) * r); o.rotation.set(0, rand() * 3, 0); o.scale.set(8 + rand() * 10, h, 8 + rand() * 10); o.updateMatrix();
-        city.setMatrixAt(i, o.matrix); city.setColorAt(i, col.setHex(tones[i % tones.length]).multiplyScalar(0.82));
+        city.setMatrixAt(i, o.matrix); city.setColorAt(i, col.setHex(tones[i % tones.length]).multiplyScalar(0.9));
       }
       scene.add(city);
-      const NT = lowEnd ? 18 : 34, trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.45, 4, 6), flatMat({ color: 0x5a3d29 }), NT), crowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.8, 0), flatMat(), NT);
+      const NT = lowEnd ? 18 : 34, trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.45, 4, 6), flatMat({ color: 0x1a2b25 }), NT), crowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.8, 0), flatMat(), NT);
       for (let i = 0; i < NT; i++) {
         let x = 0, z = 0; do { const a = rand() * Math.PI * 2, r = 14 + rand() * 70; x = Math.cos(a) * r; z = Math.sin(a) * r; } while (Math.abs(x) < 9);
         const s = 0.8 + rand() * 0.8;
         o.rotation.set(0, rand() * 6, 0); o.scale.setScalar(s); o.position.set(x, 2 * s, z); o.updateMatrix(); trunks.setMatrixAt(i, o.matrix);
-        o.position.y = 5.2 * s; o.updateMatrix(); crowns.setMatrixAt(i, o.matrix); crowns.setColorAt(i, col.setHex(i % 3 ? 0x4fcf6e : 0x3fb85f));
+        o.position.y = 5.2 * s; o.updateMatrix(); crowns.setMatrixAt(i, o.matrix); crowns.setColorAt(i, col.setHex(i % 3 ? 0x0d4a37 : 0x093a2c));
       }
       scene.add(trunks, crowns);
     }
@@ -95,7 +95,7 @@ if (view && canvas) {
       const N = GUIDES.length, spots = GUIDES.map((_, i) => { const a = -2.5 + (i / (N - 1)) * 5.0 + (i % 2 ? 0.12 : -0.08), r = 44 + (i % 3) * 13; return [Math.sin(a) * r, Math.cos(a) * r]; });
       const c = document.createElement('canvas'); c.width = 4; c.height = 128; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 128);
       gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.6, 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0.95)'); g.fillStyle = gr; g.fillRect(0, 0, 4, 128);
-      const beams = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.6, 1.1, 1, 10, 1, true).translate(0, 0.5, 0), flatMat({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, fog: false }), N);
+      const beams = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.6, 1.1, 1, 10, 1, true).translate(0, 0.5, 0), flatMat({ map: new THREE.CanvasTexture(c), transparent: true, opacity: 0.5, depthWrite: false, fog: false }), N);
       const o = new THREE.Object3D();
       spots.forEach(([x, z], i) => { o.position.set(x, 0, z); o.scale.set(1.6, 46, 1.6); o.updateMatrix(); beams.setMatrixAt(i, o.matrix); beams.setColorAt(i, col.setHex(GUIDES[i][1])); });
       beams.renderOrder = 2; scene.add(beams);
@@ -126,11 +126,11 @@ if (view && canvas) {
       });
       const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); sg.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); sg.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); sg.setIndex(I);
       scene.add(new THREE.Mesh(sg, flatMat({ map: tex, vertexColors: true })));
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 3.9, 8), flatMat({ color: 0x22302c })); pole.position.set(PX, 1.95, PZ); scene.add(pole);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 3.9, 8), flatMat({ color: 0x35544a })); pole.position.set(PX, 1.95, PZ); scene.add(pole);
     }
 
     // ----- Carro -----
-    const envMap = lowEnd ? null : makeStudioEnv(THREE, renderer, { accent: 0xff9a5a, base: 0x2a2748 });
+    const envMap = lowEnd ? null : makeStudioEnv(THREE, renderer, { accent: 0x22d6a3, base: 0x0b1913 });
     const toonGrad = makeToonGradient(THREE);
     const built = buildAE86(THREE, { detail: false });   // ligero: es el carro final en equipos modestos y el provisional en los demás
     const car = built.group; car.position.set(5.3, 0, 0.4);
@@ -139,7 +139,7 @@ if (view && canvas) {
     // sombra de contacto bajo el carro
     const sc = document.createElement('canvas'); sc.width = 64; sc.height = 128; const sg2 = sc.getContext('2d');
     sg2.translate(32, 64); sg2.scale(1, 2);
-    const sgr = sg2.createRadialGradient(0, 0, 9, 0, 0, 32); sgr.addColorStop(0, 'rgba(8,6,20,0.95)'); sgr.addColorStop(0.6, 'rgba(8,6,20,0.6)'); sgr.addColorStop(1, 'rgba(8,6,20,0)');
+    const sgr = sg2.createRadialGradient(0, 0, 9, 0, 0, 32); sgr.addColorStop(0, 'rgba(0,0,0,0.95)'); sgr.addColorStop(0.6, 'rgba(0,0,0,0.6)'); sgr.addColorStop(1, 'rgba(0,0,0,0)');
     sg2.fillStyle = sgr; sg2.fillRect(-32, -32, 64, 64);
     const blob = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 5.3), flatMat({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, opacity: 0.7 }));
     blob.rotation.x = -Math.PI / 2; blob.position.set(car.position.x, 0.03, car.position.z); blob.renderOrder = 1; scene.add(blob);
