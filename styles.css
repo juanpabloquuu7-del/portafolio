@@ -868,3 +868,6 @@ html:not(.js) .fill-word { color: var(--accent); -webkit-text-stroke: 0; }
 @media (prefers-reduced-motion: reduce) { .js .rb-hl span, .js .rb-cap, .js .rb-status, .js .rb-bot, .rb-cue i { animation: none; } }
 @media (max-width: 760px) { .hero-rb.rb-on .rb-track { height: 620vh; } }
 .rb-about, .rb-links, .rb-status, .rb-cap { text-shadow: 0 1px 14px rgba(6, 9, 7, 0.9); }
+
+/* solo el circulito (invertido) como cursor en escritorio */
+@media (hover: hover) and (pointer: fine) { html, html *, .hero-rb.rb-on .rb-stage.hover { cursor: none !important; } }
