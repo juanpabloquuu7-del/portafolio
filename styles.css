@@ -644,3 +644,17 @@ html:not(.js) .fill-word { color: var(--accent); -webkit-text-stroke: 0; }
 @media (prefers-reduced-motion: reduce) { .m-caret { animation: none; } }
 .tile:has(.tile-mock) .tile-icons { position: absolute; right: 7%; top: 14%; margin: 0; flex-direction: column; gap: 0.5rem; }
 .proj-preview .tile:has(.tile-mock) .tile-icons img, .proj-thumb.tile:has(.tile-mock) .tile-icons img { width: 1.9rem; }
+
+/* foto: desvanece el borde inferior (oculta restos de fondo del recorte) */
+.hero-photo, .about-photo-inner img { -webkit-mask-image: linear-gradient(#000 84%, transparent 99%); mask-image: linear-gradient(#000 84%, transparent 99%); }
+
+/* ajustes móvil */
+@media (max-width: 760px) {
+  .hero-frame { width: min(68vw, 19rem); }
+  .about-photo-inner { max-width: min(68vw, 18rem); }
+  .about-cap { margin-top: 0.7rem; }
+  .about-lede { font-size: clamp(1.3rem, 5.6vw, 1.6rem); }
+  .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+  .hero-ctas .btn { justify-content: center; text-align: center; padding-inline: 0.8rem; }
+  .hero-ctas .btn-primary, .hero-ctas .btn:last-child { grid-column: 1 / -1; }
+}
