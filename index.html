@@ -54,12 +54,7 @@
     <link rel="stylesheet" href="styles.css?v=1796612250" />
   </head>
   <body>
-    <div class="bg-3d" aria-hidden="true">
-      <video autoplay muted loop playsinline preload="auto" disablepictureinpicture>
-        <source src="assets/bg-planet-540.mp4" type="video/mp4" media="(max-width: 760px)" />
-        <source src="assets/bg-planet-720.mp4" type="video/mp4" />
-      </video>
-    </div>
+    <div class="bg-ambient" aria-hidden="true"><i class="amb a1"></i><i class="amb a2"></i><i class="amb a3"></i></div>
 
     <a class="skip-link" href="#proyectos" data-en="Skip to projects">Saltar a los proyectos</a>
 
@@ -101,10 +96,9 @@
 
       <!-- 01 HERO -->
       <section class="hero hero-fs" id="hero">
-        <video class="fs-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture>
-          <source src="assets/form-study-480.mp4" type="video/mp4" media="(max-width: 760px)" />
-          <source src="assets/form-study-720.mp4" type="video/mp4" />
-        </video>
+        <div class="fs-orb" aria-hidden="true"><i class="orb-core"></i><i class="orb-ring r1"></i><i class="orb-ring r2"></i></div>
+        <video class="fs-video" muted loop playsinline preload="none" data-src="assets/form-study-720.mp4" aria-hidden="true" disablepictureinpicture></video>
+        <div class="fs-tint" aria-hidden="true"></div>
         <div class="fs-shade" aria-hidden="true"></div>
 
         <div class="wrap hero-inner fs-inner">

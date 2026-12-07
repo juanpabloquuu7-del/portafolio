@@ -744,3 +744,55 @@ html:not(.js) .fill-word { color: var(--accent); -webkit-text-stroke: 0; }
   .fs-mid { order: 3; }
   .fs-bottom { order: 4; }
 }
+
+/* ===== Fondo ambiental jade (CSS puro, ligero) ===== */
+.bg-ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg); pointer-events: none; }
+.amb { position: absolute; border-radius: 50%; will-change: transform; }
+.amb.a1 { width: 70vmax; height: 70vmax; left: -22vmax; top: -18vmax; background: radial-gradient(closest-side, rgba(20, 150, 115, 0.30), rgba(20, 150, 115, 0) 70%); animation: ambA 26s ease-in-out infinite alternate; }
+.amb.a2 { width: 60vmax; height: 60vmax; right: -20vmax; top: 30vh; background: radial-gradient(closest-side, rgba(34, 214, 163, 0.18), rgba(34, 214, 163, 0) 70%); animation: ambB 32s ease-in-out infinite alternate; }
+.amb.a3 { width: 55vmax; height: 55vmax; left: 10vmax; bottom: -30vmax; background: radial-gradient(closest-side, rgba(16, 110, 130, 0.22), rgba(16, 110, 130, 0) 70%); animation: ambA 38s ease-in-out infinite alternate-reverse; }
+@keyframes ambA { to { transform: translate3d(8vmax, 6vmax, 0) scale(1.12); } }
+@keyframes ambB { to { transform: translate3d(-9vmax, -5vmax, 0) scale(1.08); } }
+
+/* ===== Hero: esfera jade (CSS) y video tintado ===== */
+.fs-orb { position: absolute; z-index: -2; right: -8vw; top: 12%; width: min(62vw, 46rem); aspect-ratio: 1; pointer-events: none; }
+.orb-core { position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #7dffd0 0%, #1fb68a 22%, #0d5b46 52%, #06251d 78%, #040a08 100%); box-shadow: 0 0 80px 10px rgba(34, 214, 163, 0.28), inset -30px -40px 80px rgba(0, 0, 0, 0.6); animation: orbFloat 9s ease-in-out infinite alternate; }
+.orb-ring { position: absolute; inset: 2%; border-radius: 50%; border: 1.5px solid rgba(125, 255, 206, 0.35); transform: rotateX(72deg) rotate(0deg); animation: orbSpin 22s linear infinite; }
+.orb-ring.r2 { inset: -6%; border-color: rgba(34, 214, 163, 0.2); transform: rotateX(72deg) rotateY(18deg) rotate(0deg); animation-duration: 34s; animation-direction: reverse; }
+@keyframes orbFloat { to { transform: translate3d(0, -14px, 0) scale(1.03); } }
+@keyframes orbSpin { to { transform: rotateX(72deg) rotate(360deg); } }
+.hero-fs.has-video .fs-orb { display: none; }
+.fs-video { filter: grayscale(1) contrast(1.15) brightness(0.9); opacity: 0; transition: opacity 1.2s; }
+.hero-fs.has-video .fs-video { opacity: 1; }
+.fs-tint { position: absolute; inset: 0; z-index: -2; background: #12a07c; mix-blend-mode: color; opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+.hero-fs.has-video .fs-tint { opacity: 0.95; }
+.hero-fs .hero-name { filter: drop-shadow(0 0 34px rgba(34, 214, 163, 0.22)); }
+.hero-fs .hero-photo { filter: saturate(1.05) contrast(1.03); }
+.fs-photo { box-shadow: 0 0 0 1px rgba(125, 255, 206, 0.28), 0 30px 80px -20px rgba(34, 214, 163, 0.35); }
+.fs-btn { box-shadow: 0 0 0 1px rgba(125, 255, 206, 0.3), 0 10px 30px -10px rgba(34, 214, 163, 0.5); }
+
+/* ===== Vida: cristal, brillos y hover ===== */
+.section:not(.section-light)::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(45% 35% at 88% 30%, rgba(34, 214, 163, 0.06), transparent 70%), radial-gradient(40% 30% at 8% 70%, rgba(20, 150, 115, 0.05), transparent 70%); }
+.principle, .contact-item, .tk { background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)); border: 1px solid rgba(125, 255, 206, 0.14); border-radius: 1.1rem; transition: transform 0.45s var(--ease), border-color 0.35s, box-shadow 0.45s, background-color 0.35s; }
+.principle { padding: 1.4rem 1.4rem 1.6rem; border-top: 1px solid rgba(125, 255, 206, 0.14); }
+.contact-item { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.2rem 1.3rem; height: 100%; }
+.contact-row { border-top: 0; padding-top: 0; }
+.tk { padding: 0.7rem 1rem; }
+.principle:hover, .contact-item:hover, .tk:hover { transform: translateY(-4px); border-color: rgba(34, 214, 163, 0.55); box-shadow: 0 18px 40px -18px rgba(34, 214, 163, 0.45); }
+.proj-row { transition: background-color 0.4s; border-radius: 0.6rem; }
+@media (hover: hover) and (pointer: fine) {
+  .proj-row:hover { background: linear-gradient(90deg, rgba(34, 214, 163, 0.10), rgba(34, 214, 163, 0) 70%); }
+}
+
+/* ===== Celular: todo más liviano ===== */
+@media (max-width: 860px), (hover: none) {
+  .amb { animation: none; }
+  .amb.a3 { display: none; }
+  .fs-orb { right: -22vw; top: 6%; width: 92vw; opacity: 0.9; }
+  .orb-core { box-shadow: 0 0 50px 4px rgba(34, 214, 163, 0.22), inset -20px -26px 50px rgba(0, 0, 0, 0.55); }
+  .orb-ring.r2 { display: none; }
+  .hero-fs .marquee, .nav { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hero-fs .marquee { background: rgba(6, 9, 7, 0.7); }
+  .hero-fs .hero-name { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .amb, .orb-core, .orb-ring { animation: none; } }

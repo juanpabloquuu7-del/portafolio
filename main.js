@@ -301,3 +301,18 @@ update();
   new MutationObserver(renderCaption).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   render(); restart();
 })();
+
+// --- Video del hero: solo en escritorio con buena conexión (en celular se usa la esfera CSS) ---
+(function heroVideo() {
+  const v = $('.fs-video');
+  const heroEl = $('#hero');
+  if (!v || !heroEl) return;
+  const conn = navigator.connection || {};
+  const light = matchMedia('(max-width: 860px)').matches || matchMedia('(hover: none)').matches
+    || matchMedia('(prefers-reduced-motion: reduce)').matches || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+  if (light) return;
+  v.preload = 'auto'; v.src = v.dataset.src; v.load();
+  v.addEventListener('canplay', () => { heroEl.classList.add('has-video'); v.play().catch(() => {}); }, { once: true });
+  // pausa el video cuando el hero no se ve
+  new IntersectionObserver(([e]) => { if (!heroEl.classList.contains('has-video')) return; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.05 }).observe(heroEl);
+})();
