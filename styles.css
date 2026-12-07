@@ -30,9 +30,9 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --name-size: clamp(3.4rem, 14.6vw, 18rem);
-  --mega: clamp(3rem, 10.5vw, 11rem);
-  --mega-md: clamp(2.8rem, 9vw, 9.5rem);
+  --name-size: clamp(3rem, 12.6vw, 15.5rem);
+  --mega: clamp(2.6rem, 9vw, 9.5rem);
+  --mega-md: clamp(2.4rem, 7.8vw, 8.2rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -308,7 +308,7 @@ html:not(.js) .fill-word { color: var(--accent); -webkit-text-stroke: 0; }
 @media (min-width: 1100px) and (min-height: 700px) { .scroll-cue { display: flex; } }
 
 @media (max-width: 760px) {
-  :root { --name-size: 19vw; }
+  :root { --name-size: 16.5vw; }
   .hero-meta { margin-right: 0; }
   .hero-frame { position: relative; right: auto; top: auto; width: min(78vw, 22rem); margin: 2rem 0 0 auto; }
   .badge { right: auto; left: var(--gut); bottom: auto; top: auto; position: absolute; margin-top: 0; }
@@ -658,3 +658,10 @@ html:not(.js) .fill-word { color: var(--accent); -webkit-text-stroke: 0; }
   .hero-ctas .btn { justify-content: center; text-align: center; padding-inline: 0.8rem; }
   .hero-ctas .btn-primary, .hero-ctas .btn:last-child { grid-column: 1 / -1; }
 }
+
+/* fondo 3D animado (MotionSites · Green Planet) */
+.bg-3d { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg); pointer-events: none; }
+.bg-3d video { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+.bg-3d::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, rgba(6, 9, 7, 0.28) 0%, rgba(6, 9, 7, 0.72) 100%); }
+@media (max-width: 760px) { .bg-3d::after { background: rgba(6, 9, 7, 0.55); } }
+@media (prefers-reduced-motion: reduce) { .bg-3d video { display: none; } }
