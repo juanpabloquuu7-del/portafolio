@@ -86,6 +86,7 @@ let pvX = 0, pvY = 0, pvTX = 0, pvTY = 0, pvTilt = 0;
 (function initPreview() {
   if (!finePointer || !preview) return;
   const rows = $$('.proj-row');
+  $$('.proj-thumb img').forEach(i => { const p = new Image(); p.src = i.getAttribute('src'); });
   const show = (row) => {
     const thumb = $('.proj-thumb', row);
     if (!thumb) return;
@@ -93,7 +94,11 @@ let pvX = 0, pvY = 0, pvTX = 0, pvTY = 0, pvTilt = 0;
     const clone = thumb.cloneNode(true);
     clone.removeAttribute('aria-hidden');
     clone.style.cssText = `display:${clone.classList.contains('tile') ? 'grid' : 'block'};position:absolute;inset:0;margin:0;max-width:none;aspect-ratio:auto;border-radius:0`;
-    clone.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
+    clone.querySelectorAll('img').forEach(i => {
+      i.loading = 'eager'; i.decoding = 'sync';
+      let tries = 0;
+      i.addEventListener('error', () => { if (tries++ < 3) setTimeout(() => { i.src = i.getAttribute('src').split('?')[0] + '?r=' + Date.now(); }, 300); });
+    });
     if (!clone.classList.contains('tile')) clone.querySelector('img').classList.add('pv-photo');
     preview.appendChild(clone);
     preview.classList.add('show');
