@@ -251,3 +251,53 @@ $$('a[href^="#"]').forEach(anchor => {
 
 setupBand();
 update();
+
+// --- Hero Form Study: carrusel de proyectos destacados ---
+(function fsCarousel() {
+  const thumbs = $('#fsThumbs'), counter = $('#fsCounter'), feat = $('#fsFeat');
+  const prev = $('#fsPrev'), next = $('#fsNext');
+  if (!thumbs || !counter || !feat) return;
+  const rows = $$('.proj-row');
+  if (!rows.length) return;
+  let active = 0, timer = null;
+  const pad = (n) => String(n).padStart(2, '0');
+  const dots = ['top:-4px;left:-4px', 'top:-4px;right:-4px', 'bottom:-4px;left:-4px', 'bottom:-4px;right:-4px', 'top:-4px;left:50%;transform:translateX(-50%)', 'bottom:-4px;left:50%;transform:translateX(-50%)', 'left:-4px;top:50%;transform:translateY(-50%)', 'right:-4px;top:50%;transform:translateY(-50%)'];
+  const isEn = () => document.documentElement.lang === 'en';
+  function renderCaption() {
+    const r = rows[active];
+    const name = $('.proj-name', r).textContent.trim();
+    const type = $('.proj-type', r).textContent.trim();
+    feat.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = name;
+    const t = document.createElement('span'); t.textContent = type + ' · ';
+    const v = document.createElement('span'); v.textContent = (isEn() ? 'View project' : 'Ver proyecto') + ' ↓';
+    feat.append(b, t, v);
+    feat.href = '#' + r.id;
+    counter.textContent = pad(active + 1) + '/' + pad(rows.length);
+  }
+  function render() {
+    thumbs.innerHTML = '';
+    rows.forEach((r, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'fs-thumb' + (i === active ? ' on' : '');
+      btn.setAttribute('aria-label', $('.proj-name', r).textContent.trim());
+      btn.setAttribute('aria-pressed', i === active ? 'true' : 'false');
+      const src = $('.proj-thumb > img', r);
+      if (src) { const im = document.createElement('img'); im.src = src.getAttribute('src'); im.alt = ''; btn.appendChild(im); }
+      else { const tl = document.createElement('span'); tl.className = 'fs-tile'; tl.textContent = pad(i + 1); btn.appendChild(tl); }
+      if (i === active) {
+        const f = document.createElement('div'); f.className = 'fs-frame'; btn.appendChild(f);
+        dots.forEach((d) => { const e = document.createElement('div'); e.className = 'fs-dot'; e.style.cssText = d; btn.appendChild(e); });
+      }
+      btn.addEventListener('click', () => { go(i); restart(); });
+      thumbs.appendChild(btn);
+    });
+    renderCaption();
+  }
+  function go(i) { active = (i + rows.length) % rows.length; render(); }
+  function restart() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(active + 1), 6000); }
+  prev && prev.addEventListener('click', () => { go(active - 1); restart(); });
+  next && next.addEventListener('click', () => { go(active + 1); restart(); });
+  new MutationObserver(renderCaption).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  render(); restart();
+})();
