@@ -316,3 +316,103 @@ update();
   // pausa el video cuando el hero no se ve
   new IntersectionObserver(([e]) => { if (!heroEl.classList.contains('has-video')) return; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.05 }).observe(heroEl);
 })();
+
+// --- Esfera de partículas verde con anillos orbitales (canvas, ligera) ---
+(function fsOrb() {
+  const cv = $('#fsOrb');
+  const heroEl = $('#hero');
+  if (!cv || !heroEl) return;
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  const small = matchMedia('(max-width: 860px)').matches || matchMedia('(hover: none)').matches;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = small ? 700 : 1300;            // puntos de la esfera
+  const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.6);
+  const pts = [];
+  const ga = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = ga * i;
+    pts.push({ x: Math.cos(t) * r, y, z: Math.sin(t) * r, k: Math.random() });
+  }
+  // anillos: [radio, inclinación X, inclinación Z, puntos, velocidad]
+  const rings = [[1.32, 1.18, 0.25, small ? 90 : 160, 0.22], [1.62, 1.36, -0.5, small ? 70 : 130, -0.15], [1.05, 0.55, 0.9, small ? 50 : 90, 0.3]];
+  let W = 0, H = 0, rot = 0.6, tiltX = 0.35, mx = 0, my = 0, raf = 0, last = 0, visible = true;
+  function size() {
+    const b = cv.getBoundingClientRect();
+    W = Math.max(1, Math.round(b.width * dpr)); H = Math.max(1, Math.round(b.height * dpr));
+    cv.width = W; cv.height = H;
+  }
+  function project(x, y, z, cx, cy, s) {
+    const f = 3.2 / (3.2 - z * 0.55);
+    return [cx + x * s * f, cy + y * s * f, f, z];
+  }
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    if (!visible || document.hidden) return;
+    const minDt = small ? 1000 / 30 : 1000 / 50;
+    if (now - last < minDt) return;
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
+    draw(dt);
+  }
+  function draw(dt) {
+    rot += dt * 0.25; tiltX += (0.32 + my * 0.25 - tiltX) * 0.04;
+    const cx = W / 2, cy = H / 2, s = Math.min(W, H) * 0.30;
+    ctx.clearRect(0, 0, W, H);
+    // brillo de fondo
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, s * 1.9);
+    g.addColorStop(0, 'rgba(34,214,163,0.20)'); g.addColorStop(0.55, 'rgba(20,150,115,0.07)'); g.addColorStop(1, 'rgba(20,150,115,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const cr = Math.cos(rot + mx * 0.5), sr = Math.sin(rot + mx * 0.5), ct = Math.cos(tiltX), st = Math.sin(tiltX);
+    const rot3 = (x, y, z) => { const x1 = x * cr + z * sr, z1 = -x * sr + z * cr; return [x1, y * ct - z1 * st, y * st + z1 * ct]; };
+    ctx.globalCompositeOperation = 'lighter';
+    const body = ctx.createRadialGradient(cx - s * 0.3, cy - s * 0.35, s * 0.1, cx, cy, s * 1.05); body.addColorStop(0, 'rgba(34,214,163,0.16)'); body.addColorStop(0.7, 'rgba(10,80,62,0.12)'); body.addColorStop(1, 'rgba(34,214,163,0.22)'); ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, s * 1.02, 0, 6.2832); ctx.fill();
+    // esfera
+    for (const p of pts) {
+      const [x, y, z] = rot3(p.x, p.y, p.z);
+      const [px, py, f] = project(x, y, z, cx, cy, s);
+      const depth = (z + 1) / 2;                    // 0 atrás, 1 delante
+      const a = Math.min(1, 0.16 + depth * 0.7 + (1 - Math.abs(z)) * 0.28);
+      const r = (0.5 + p.k * 0.9) * f * dpr * (0.7 + depth * 0.6);
+      ctx.fillStyle = p.k > 0.93 ? `rgba(190,255,230,${a})` : `rgba(${40 + depth * 60 | 0},${190 + depth * 55 | 0},${140 + depth * 40 | 0},${a})`;
+      ctx.beginPath(); ctx.arc(px, py, r, 0, 6.2832); ctx.fill();
+    }
+    // anillos
+    rings.forEach(([R, ax, az, n, sp], ri) => {
+      const cax = Math.cos(ax), sax = Math.sin(ax), caz = Math.cos(az), saz = Math.sin(az);
+      const ring = [];
+      for (let i = 0; i < n; i++) {
+        const t = (i / n) * 6.2832 + rot * sp * 4;
+        let x = Math.cos(t) * R, y = 0, z = Math.sin(t) * R;
+        let y1 = y * cax - z * sax, z1 = y * sax + z * cax;       // inclinación X
+        let x1 = x * caz - y1 * saz, y2 = x * saz + y1 * caz;     // inclinación Z
+        const [rx, ry, rz] = rot3(x1, y2, z1);
+        const [px, py, f] = project(rx, ry, rz, cx, cy, s);
+        const depth = (rz / R + 1) / 2;
+        ring.push([px, py, depth]);
+      }
+      ctx.lineWidth = 1.1 * dpr; ctx.lineCap = 'round';
+      for (let i = 0; i < ring.length; i++) {
+        const p0 = ring[i], p1 = ring[(i + 1) % ring.length];
+        ctx.strokeStyle = `rgba(125,255,206,${0.1 + ((p0[2] + p1[2]) / 2) * 0.55})`;
+        ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+      }
+      // satélite brillante
+      const t = rot * sp * 4 + ri * 2.1;
+      let x = Math.cos(t) * R, z = Math.sin(t) * R;
+      let y1 = -z * sax, z1 = z * cax;
+      let x1 = x * caz - y1 * saz, y2 = x * saz + y1 * caz;
+      const [rx, ry, rz] = rot3(x1, y2, z1);
+      const [px, py, f] = project(rx, ry, rz, cx, cy, s);
+      const gg = ctx.createRadialGradient(px, py, 0, px, py, 14 * dpr * f);
+      gg.addColorStop(0, 'rgba(210,255,238,0.95)'); gg.addColorStop(0.3, 'rgba(60,230,170,0.45)'); gg.addColorStop(1, 'rgba(34,214,163,0)');
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(px, py, 14 * dpr * f, 0, 6.2832); ctx.fill();
+    });
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  size();
+  addEventListener('resize', () => { size(); if (reduced) draw(0); }, { passive: true });
+  if (!small) addEventListener('pointermove', (e) => { mx = (e.clientX / innerWidth - 0.5) * 2; my = (e.clientY / innerHeight - 0.5) * 2; }, { passive: true });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.02 }).observe(heroEl);
+  if (reduced) { draw(0); return; }
+  raf = requestAnimationFrame(frame);
+})();
